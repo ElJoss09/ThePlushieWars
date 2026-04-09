@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Plushie Wars</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>The Plushie Wars</h1>
+
+<div id="menu">
+  <button onclick="startGame('Lava')">Lava Valley</button>
+  <button onclick="startGame('Forest')">Deep Forest</button>
+  <button onclick="startGame('Galaxy')">Purple Galaxy</button>
+  <button onclick="startGame('Candy')">Candy Land</button>
+</div>
+
+<div id="game">
+  <p>Health: <span id="health">100</span></p>
+
+  <button onclick="addTower()">Add Tower</button>
+  <button onclick="undo()">Undo</button>
+  <button onclick="redo()">Redo</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
