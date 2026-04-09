@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cuerpo rosa gummy -->
+  <ellipse cx="32" cy="36" rx="22" ry="22" fill="#C2185B"/>
+  <ellipse cx="32" cy="34" rx="20" ry="20" fill="#E91E63"/>
+  <!-- Reflejos de gominola -->
+  <ellipse cx="21" cy="27" rx="6" ry="4" fill="#F48FB1" opacity="0.5"/>
+  <ellipse cx="44" cy="38" rx="4" ry="3" fill="#F48FB1" opacity="0.4"/>
+  <!-- Ojos grandes kawaii (brillantes) -->
+  <ellipse cx="23" cy="30" rx="9" ry="10" fill="white"/>
+  <ellipse cx="41" cy="30" rx="9" ry="10" fill="white"/>
+  <ellipse cx="25" cy="30" rx="6" ry="7" fill="#880E4F"/>
+  <ellipse cx="43" cy="30" rx="6" ry="7" fill="#880E4F"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <circle cx="45" cy="27" r="2.5" fill="white"/>
+  <circle cx="23" cy="32" r="1.2" fill="#F8BBD0"/>
+  <circle cx="41" cy="32" r="1.2" fill="#F8BBD0"/>
+  <!-- Boca con colmillos kawaii -->
+  <path d="M24 41 Q32 48 40 41" stroke="#880E4F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <line x1="29" y1="43" x2="29" y2="46" stroke="#880E4F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="35" y1="43" x2="35" y2="46" stroke="#880E4F" stroke-width="2" stroke-linecap="round"/>
+  <!-- Orejas redondeadas tipo oso -->
+  <circle cx="15" cy="16" r="8" fill="#C2185B"/>
+  <circle cx="49" cy="16" r="8" fill="#C2185B"/>
+  <circle cx="15" cy="16" r="5" fill="#E91E63"/>
+  <circle cx="49" cy="16" r="5" fill="#F48FB1"/>
+  <!-- Mejillas -->
+  <ellipse cx="14" cy="37" rx="5" ry="3.5" fill="#F48FB1" opacity="0.7"/>
+  <ellipse cx="50" cy="37" rx="5" ry="3.5" fill="#F48FB1" opacity="0.7"/>
+</svg>

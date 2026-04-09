@@ -1,30 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Plushie Wars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>The Plushie Wars</h1>
-
-<div id="menu">
-  <button onclick="startGame('Lava')">Lava Valley</button>
-  <button onclick="startGame('Forest')">Deep Forest</button>
-  <button onclick="startGame('Galaxy')">Purple Galaxy</button>
-  <button onclick="startGame('Candy')">Candy Land</button>
+<!-- MENÚ DE MAPAS -->
+<div id="map-selection">
+  <div class="menu-card">
+    <div class="menu-title">
+      <span class="title-icon">🧸</span>
+      <h1>The Plushie Wars</h1>
+      <p class="subtitle">Elige tu campo de batalla</p>
+    </div>
+    <div class="map-grid">
+      <button class="map-btn lava-btn" onclick="startGame('Lava')">
+        <span class="map-icon">🌋</span>
+        <span class="map-name">Tierra de Lava</span>
+        <span class="map-desc">Desafíos de fuego</span>
+      </button>
+      <button class="map-btn forest-btn" onclick="startGame('Forest')">
+        <span class="map-icon">🌲</span>
+        <span class="map-name">Bosque Plushie</span>
+        <span class="map-desc">Escóndete entre los árboles</span>
+      </button>
+      <button class="map-btn galaxy-btn" onclick="startGame('Galaxy')">
+        <span class="map-icon">🌌</span>
+        <span class="map-name">Carrera Galáctica</span>
+        <span class="map-desc">Invasores cósmicos de peluche</span>
+      </button>
+      <button class="map-btn candy-btn" onclick="startGame('Candy')">
+        <span class="map-icon">🍬</span>
+        <span class="map-name">Reino de Dulces</span>
+        <span class="map-desc">Peligrosamente dulce</span>
+      </button>
+    </div>
+  </div>
 </div>
 
-<div id="game">
-  <p>Health: <span id="health">100</span></p>
+<!-- JUEGO -->
+<div id="game-container" style="display:none;">
 
-  <button onclick="addTower()">Add Tower</button>
-  <button onclick="undo()">Undo</button>
-  <button onclick="redo()">Redo</button>
+  <!-- HUD SUPERIOR -->
+  <div id="top-hud">
+    <div class="hud-pill">
+      <span class="hud-icon">❤️</span>
+      <div class="hud-info">
+        <span class="hud-label">Vida</span>
+        <span class="hud-value" id="health">100</span>
+      </div>
+    </div>
+    <div class="hud-pill">
+      <span class="hud-icon">🌊</span>
+      <div class="hud-info">
+        <span class="hud-label">Oleada</span>
+        <span class="hud-value" id="wave">1</span>
+      </div>
+    </div>
+    <div class="hud-pill">
+      <span class="hud-icon">⭐</span>
+      <div class="hud-info">
+        <span class="hud-label">Puntos</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+    </div>
+    <div class="hud-pill">
+      <span class="hud-icon">🧸</span>
+      <div class="hud-info">
+        <span class="hud-label">Cozies</span>
+        <span class="hud-value" id="cozy-count">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-area">
+
+    <!-- PANEL LATERAL -->
+    <div id="side-panel">
+      <div class="panel-section">
+        <h3 class="panel-title">🏰 Torres</h3>
+        <button class="tower-btn" id="btn-basic" onclick="selectTower('basic')">
+          <span class="tower-emoji">⭐</span>
+          <div class="tower-info">
+            <span class="tower-name">Lanzador Estelar</span>
+            <span class="tower-stats">DMG: 25 · RNG: 3</span>
+          </div>
+        </button>
+        <button class="tower-btn" id="btn-slow" onclick="selectTower('slow')">
+          <span class="tower-emoji">❄️</span>
+          <div class="tower-info">
+            <span class="tower-name">Cono Helado</span>
+            <span class="tower-stats">DMG: 15 · RNG: 4</span>
+          </div>
+        </button>
+        <button class="tower-btn" id="btn-area" onclick="selectTower('area')">
+          <span class="tower-emoji">💣</span>
+          <div class="tower-info">
+            <span class="tower-name">Cañón Esponjoso</span>
+            <span class="tower-stats">DMG: 45 · RNG: 2</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="panel-title">🔄 Historial</h3>
+        <div class="undo-redo-btns">
+          <button id="btn-undo" onclick="undo()">↩️ Deshacer</button>
+          <button id="btn-redo" onclick="redo()">↪️ Rehacer</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <button id="btn-wave" onclick="startNextWave()">🌊 Enviar Oleada</button>
+        <button id="btn-menu" onclick="goToMenu()">🏠 Menú</button>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="panel-title">📋 Registro</h3>
+        <div id="event-log"></div>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div id="map-wrapper">
+      <div id="map">
+        <svg id="path-svg" width="100%" height="100%" style="position:absolute;top:0;left:0;pointer-events:none;z-index:1;"></svg>
+      </div>
+      <div id="map-hint">👆 Haz clic en el mapa para colocar la torre seleccionada</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PANTALLA FINAL -->
+<div id="game-over-overlay" style="display:none;">
+  <div class="overlay-card">
+    <div id="overlay-icon">💀</div>
+    <h2 id="overlay-title">Juego Terminado</h2>
+    <p id="overlay-msg">¡Los Cozies arrasaron tu base!</p>
+    <p>Puntuación final: <strong id="overlay-score">0</strong></p>
+    <button onclick="goToMenu()">🏠 Volver al Menú</button>
+  </div>
 </div>
 
 <script type="module" src="js/main.js"></script>
-
 </body>
 </html>

@@ -1,44 +1,89 @@
-import { CircularQueue } from "./structures/CircularQueue.js";
-import { Stack } from "./structures/Stack.js";
+import { CircularQueue } from './structures/CircularQueue.js';
+import { Queue }         from './structures/Queue.js';
+import { Stack }         from './structures/Stack.js';
+import { Wave }          from './entities/Wave.js';
 
 export class Game {
   constructor() {
-    this.enemyQueue = new CircularQueue();
-    this.towerStack = new Stack();
-    this.redoStack = new Stack();
+    this.enemyQueue  = new CircularQueue();
+    this.waveQueue   = new Queue();
+    this.towerStack  = new Stack();
+    this.redoStack   = new Stack();
     this.playerHealth = 100;
+    this.score        = 0;
+    this.currentWave  = 0;
+    this.waveActive   = false;
+    this.gameOver     = false;
+    this._preloadWaves(6);
   }
 
-  spawnEnemy(enemy) {
-    this.enemyQueue.enqueue(enemy);
+  _preloadWaves(count) {
+    for (let i = 1; i <= count; i++) this.waveQueue.enqueue(new Wave(i));
   }
 
-  addTower(tower) {
+  spawnNextWave() {
+    if (this.waveQueue.isEmpty()) return null;
+    const wave = this.waveQueue.dequeue();
+    this.currentWave = wave.number;
+    wave.enemies.forEach((c, i) => {
+      c._spawnDelay = i;
+      this.enemyQueue.enqueue(c);
+    });
+    this.waveActive = true;
+    return wave;
+  }
+
+  placeTower(tower) {
     this.towerStack.push(tower);
+    while (!this.redoStack.isEmpty()) this.redoStack.pop();
   }
 
   undo() {
-    let tower = this.towerStack.pop();
-    if (tower) this.redoStack.push(tower);
+    const t = this.towerStack.pop();
+    if (t) this.redoStack.push(t);
+    return t;
   }
 
   redo() {
-    let tower = this.redoStack.pop();
-    if (tower) this.towerStack.push(tower);
+    const t = this.redoStack.pop();
+    if (t) this.towerStack.push(t);
+    return t;
   }
 
-  update() {
-    this.enemyQueue.process((enemy) => {
-      enemy.move();
+  get towers() { return this.towerStack.toArray(); }
 
-      // Simulación simple de daño
-      this.towerStack.items.forEach(tower => {
-        tower.attack(enemy);
-      });
+  tick(path) {
+    if (this.gameOver) return { killed: 0, escaped: 0 };
 
-      if (enemy.position > 10) {
-        this.playerHealth -= 10;
+    let killed = 0, escaped = 0;
+    const towers = this.towers;
+
+    this.enemyQueue.processRound((cozy) => {
+      if (cozy._spawnDelay > 0) { cozy._spawnDelay--; return false; }
+
+      const reachedEnd = cozy.advance(path);
+
+      if (reachedEnd) {
+        this.playerHealth = Math.max(0, this.playerHealth - 15);
+        escaped++;
+        if (this.playerHealth <= 0) this.gameOver = true;
+        return true;
       }
+
+      for (const t of towers) {
+        if (t.canReach(cozy)) cozy.takeDamage(t.damage);
+      }
+
+      if (!cozy.alive) {
+        this.score += 10;
+        killed++;
+        return true;
+      }
+
+      return false;
     });
+
+    if (this.enemyQueue.isEmpty()) this.waveActive = false;
+    return { killed, escaped };
   }
 }

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cuerpo morado astral -->
+  <ellipse cx="32" cy="36" rx="22" ry="22" fill="#6A1B9A"/>
+  <ellipse cx="32" cy="34" rx="20" ry="20" fill="#8E24AA"/>
+  <!-- Destellos -->
+  <ellipse cx="21" cy="27" rx="5" ry="4" fill="#BA68C8" opacity="0.5"/>
+  <ellipse cx="44" cy="37" rx="4" ry="3" fill="#CE93D8" opacity="0.4"/>
+  <!-- Ojos grandes kawaii (tipo galaxia) -->
+  <ellipse cx="23" cy="30" rx="9" ry="10" fill="white"/>
+  <ellipse cx="41" cy="30" rx="9" ry="10" fill="white"/>
+  <ellipse cx="25" cy="30" rx="6" ry="7" fill="#1a0033"/>
+  <ellipse cx="43" cy="30" rx="6" ry="7" fill="#1a0033"/>
+  <!-- Estrellitas en los ojos -->
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <circle cx="45" cy="27" r="2.5" fill="white"/>
+  <circle cx="23" cy="32" r="1" fill="#CE93D8"/>
+  <circle cx="41" cy="32" r="1" fill="#CE93D8"/>
+  <!-- Boca pequeña kawaii -->
+  <path d="M26 42 Q32 47 38 42" stroke="#4A148C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Cuernos de luna -->
+  <path d="M18 16 Q14 8 22 10 Q16 14 20 20 Z" fill="#AB47BC"/>
+  <path d="M46 16 Q50 8 42 10 Q48 14 44 20 Z" fill="#AB47BC"/>
+  <!-- Estrellas decorativas -->
+  <circle cx="12" cy="24" r="2" fill="#CE93D8" opacity="0.8"/>
+  <circle cx="52" cy="28" r="1.5" fill="#CE93D8" opacity="0.8"/>
+  <circle cx="32" cy="8" r="1.5" fill="#E1BEE7" opacity="0.9"/>
+  <!-- Mejillas -->
+  <ellipse cx="15" cy="37" rx="5" ry="3.5" fill="#CE93D8" opacity="0.6"/>
+  <ellipse cx="49" cy="37" rx="5" ry="3.5" fill="#CE93D8" opacity="0.6"/>
+</svg>
