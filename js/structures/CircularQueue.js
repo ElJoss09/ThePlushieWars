@@ -1,9 +1,19 @@
 export class CircularQueue {
-  constructor() { this.items = []; }
-  enqueue(e) { this.items.push(e); }
-  dequeue()  { return this.items.shift(); }
-  size()     { return this.items.length; }
-  isEmpty()  { return this.items.length === 0; }
+  constructor() {
+    this.items = [];
+  }
+  enqueue(e) {
+    this.items.push(e);
+  }
+  dequeue() {
+    return this.items.shift();
+  }
+  size() {
+    return this.items.length;
+  }
+  isEmpty() {
+    return this.items.length === 0;
+  }
 
   processRound(callback) {
     const size = this.items.length;

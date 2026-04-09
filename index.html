@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<!-- MENÚ DE MAPAS -->
+<!-- MENÚ -->
 <div id="map-selection">
   <div class="menu-card">
     <div class="menu-title">
@@ -17,27 +17,19 @@
       <h1>The Plushie Wars</h1>
       <p class="subtitle">Elige tu campo de batalla</p>
     </div>
-    <div class="map-grid">
-      <button class="map-btn lava-btn" onclick="startGame('Lava')">
-        <span class="map-icon">🌋</span>
-        <span class="map-name">Tierra de Lava</span>
-        <span class="map-desc">Desafíos de fuego</span>
-      </button>
-      <button class="map-btn forest-btn" onclick="startGame('Forest')">
-        <span class="map-icon">🌲</span>
-        <span class="map-name">Bosque Plushie</span>
-        <span class="map-desc">Escóndete entre los árboles</span>
-      </button>
-      <button class="map-btn galaxy-btn" onclick="startGame('Galaxy')">
-        <span class="map-icon">🌌</span>
-        <span class="map-name">Carrera Galáctica</span>
-        <span class="map-desc">Invasores cósmicos de peluche</span>
-      </button>
-      <button class="map-btn candy-btn" onclick="startGame('Candy')">
-        <span class="map-icon">🍬</span>
-        <span class="map-name">Reino de Dulces</span>
-        <span class="map-desc">Peligrosamente dulce</span>
-      </button>
+
+    <!-- Mapa grid poblado dinámicamente desde MAP_LIST -->
+    <div class="map-grid" id="map-grid"></div>
+
+    <!-- Vista previa de oleadas desde WAVE_DEFINITIONS -->
+    <div class="wave-preview-section">
+      <h3>📊 Oleadas</h3>
+      <table class="wave-table">
+        <thead>
+          <tr><th>Oleada</th><th>Enemigos</th><th>HP</th><th>Velocidad</th></tr>
+        </thead>
+        <tbody id="wave-preview"></tbody>
+      </table>
     </div>
   </div>
 </div>
@@ -45,7 +37,6 @@
 <!-- JUEGO -->
 <div id="game-container" style="display:none;">
 
-  <!-- HUD SUPERIOR -->
   <div id="top-hud">
     <div class="hud-pill">
       <span class="hud-icon">❤️</span>
@@ -58,7 +49,7 @@
       <span class="hud-icon">🌊</span>
       <div class="hud-info">
         <span class="hud-label">Oleada</span>
-        <span class="hud-value" id="wave">1</span>
+        <span class="hud-value" id="wave">-</span>
       </div>
     </div>
     <div class="hud-pill">
@@ -79,7 +70,6 @@
 
   <div id="game-area">
 
-    <!-- PANEL LATERAL -->
     <div id="side-panel">
       <div class="panel-section">
         <h3 class="panel-title">🏰 Torres</h3>
@@ -125,10 +115,10 @@
       </div>
     </div>
 
-    <!-- MAPA -->
     <div id="map-wrapper">
       <div id="map">
-        <svg id="path-svg" width="100%" height="100%" style="position:absolute;top:0;left:0;pointer-events:none;z-index:1;"></svg>
+        <svg id="path-svg" width="100%" height="100%"
+             style="position:absolute;top:0;left:0;pointer-events:none;z-index:1;"></svg>
       </div>
       <div id="map-hint">👆 Haz clic en el mapa para colocar la torre seleccionada</div>
     </div>
