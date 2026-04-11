@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+  <defs>
+    <radialGradient id="forestSky" cx="50%" cy="0%" r="100%">
+      <stop offset="0%" stop-color="#88cc44"/>
+      <stop offset="100%" stop-color="#224400"/>
+    </radialGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="1000" height="600" fill="#1a3300"/>
+  <rect width="1000" height="300" fill="url(#forestSky)" opacity="0.4"/>
+  
+  <!-- Background trees -->
+  <ellipse cx="50" cy="350" rx="50" ry="70" fill="#1a4400"/>
+  <ellipse cx="50" cy="300" rx="40" ry="55" fill="#226600"/>
+  <ellipse cx="150" cy="320" rx="55" ry="75" fill="#1a5500"/>
+  <ellipse cx="150" cy="265" rx="44" ry="60" fill="#2a7700"/>
+  <ellipse cx="450" cy="340" rx="50" ry="70" fill="#1a4400"/>
+  <ellipse cx="450" cy="290" rx="42" ry="58" fill="#226600"/>
+  <ellipse cx="750" cy="330" rx="55" ry="75" fill="#1a5500"/>
+  <ellipse cx="750" cy="275" rx="44" ry="60" fill="#2a7700"/>
+  <ellipse cx="850" cy="350" rx="50" ry="70" fill="#1a4400"/>
+  <ellipse cx="850" cy="300" rx="40" ry="55" fill="#226600"/>
+  <ellipse cx="950" cy="320" rx="45" ry="65" fill="#1a5500"/>
+  
+  <!-- Ground -->
+  <rect x="0" y="480" width="1000" height="120" fill="#1a3300"/>
+  <rect x="0" y="460" width="1000" height="30" fill="#224400"/>
+  
+  <!-- Grass texture -->
+  <rect x="0" y="455" width="1000" height="12" fill="#33aa00" opacity="0.3"/>
+  
+  <!-- PATH - dirt road through forest -->
+  <!-- Path: 0,150 → 300,150 → 300,450 → 600,450 → 600,150 → 1000,150 -->
+  <!-- Road shadow/depth -->
+  <polyline points="0,150 300,150 300,450 600,450 600,150 1000,150"
+    fill="none" stroke="#1a0e00" stroke-width="72" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Dirt road -->
+  <polyline points="0,150 300,150 300,450 600,450 600,150 1000,150"
+    fill="none" stroke="#5c3a00" stroke-width="55" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Road center lighter -->
+  <polyline points="0,150 300,150 300,450 600,450 600,150 1000,150"
+    fill="none" stroke="#7a5200" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Path marks -->
+  <polyline points="0,150 300,150 300,450 600,450 600,150 1000,150"
+    fill="none" stroke="#8b6500" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" opacity="0.6" stroke-dasharray="30 25"/>
+  
+  <!-- Grass borders of path -->
+  <polyline points="0,122 300,122 300,422 600,422 600,122 1000,122"
+    fill="none" stroke="#2a6600" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polyline points="0,178 300,178 300,478 600,478 600,178 1000,178"
+    fill="none" stroke="#2a6600" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+  
+  <!-- Mushrooms and flowers beside path -->
+  <circle cx="80" cy="108" r="12" fill="#dd4422"/>
+  <rect x="78" y="115" width="4" height="10" fill="#ffeecc"/>
+  <circle cx="220" cy="190" r="10" fill="#ff88aa"/>
+  <circle cx="360" cy="408" r="11" fill="#dd4422"/>
+  <circle cx="480" cy="192" r="10" fill="#ff88aa"/>
+  <circle cx="660" cy="108" r="12" fill="#dd4422"/>
+  <circle cx="800" cy="190" r="10" fill="#ff88aa"/>
+  <circle cx="920" cy="108" r="11" fill="#dd4422"/>
+  
+  <!-- Fireflies -->
+  <circle cx="130" cy="200" r="3" fill="#aaff44" opacity="0.9"/>
+  <circle cx="400" cy="380" r="2.5" fill="#aaff44" opacity="0.8"/>
+  <circle cx="680" cy="200" r="3" fill="#aaff44" opacity="0.9"/>
+  <circle cx="870" cy="240" r="2" fill="#aaff44" opacity="0.8"/>
+  
+  <!-- Foreground grass tufts -->
+  <ellipse cx="200" cy="478" rx="60" ry="15" fill="#2a6600" opacity="0.8"/>
+  <ellipse cx="500" cy="498" rx="80" ry="18" fill="#226600" opacity="0.7"/>
+  <ellipse cx="800" cy="475" rx="65" ry="15" fill="#2a6600" opacity="0.8"/>
+</svg>

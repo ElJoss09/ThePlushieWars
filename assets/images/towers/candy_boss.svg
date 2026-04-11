@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <!-- Reina del Azúcar -->
+  <!-- Corona de caramelo elaborada -->
+  <polygon points="14,32 20,10 28,24 40,6 52,24 60,10 66,32" fill="#ff2266"/>
+  <polygon points="16,32 22,14 28,26 40,10 52,26 58,14 64,32" fill="#ff66aa"/>
+  <!-- Gemas de la corona -->
+  <circle cx="22" cy="14" r="4" fill="#ffff44"/>
+  <circle cx="40" cy="10" r="5" fill="#ff44ff"/>
+  <circle cx="58" cy="14" r="4" fill="#44ffff"/>
+  <!-- Cuerpo de pastel de boda enorme -->
+  <ellipse cx="40" cy="58" rx="28" ry="18" fill="#cc2288"/>
+  <ellipse cx="40" cy="52" rx="26" ry="24" fill="#ff44aa"/>
+  <ellipse cx="40" cy="46" rx="22" ry="20" fill="#ff66bb"/>
+  <!-- Capas de crema -->
+  <path d="M14 58 Q40 52 66 58" stroke="white" stroke-width="3" fill="none"/>
+  <path d="M18 50 Q40 44 62 50" stroke="white" stroke-width="3" fill="none"/>
+  <!-- Ojos enormes de reina -->
+  <ellipse cx="28" cy="46" rx="12" ry="13" fill="white"/>
+  <ellipse cx="52" cy="46" rx="12" ry="13" fill="white"/>
+  <ellipse cx="28" cy="46" rx="8" ry="9" fill="#880044"/>
+  <ellipse cx="52" cy="46" rx="8" ry="9" fill="#880044"/>
+  <ellipse cx="28" cy="46" rx="4" ry="5" fill="#ff0066"/>
+  <ellipse cx="52" cy="46" rx="4" ry="5" fill="#ff0066"/>
+  <circle cx="30" cy="42" r="3" fill="white"/>
+  <circle cx="54" cy="42" r="3" fill="white"/>
+  <!-- Pestañas de reina -->
+  <line x1="18" y1="36" x2="16" y2="30" stroke="#660033" stroke-width="2"/>
+  <line x1="22" y1="35" x2="20" y2="29" stroke="#660033" stroke-width="2"/>
+  <line x1="26" y1="34" x2="25" y2="28" stroke="#660033" stroke-width="2"/>
+  <line x1="54" y1="34" x2="55" y2="28" stroke="#660033" stroke-width="2"/>
+  <line x1="58" y1="35" x2="60" y2="29" stroke="#660033" stroke-width="2"/>
+  <line x1="62" y1="36" x2="64" y2="30" stroke="#660033" stroke-width="2"/>
+  <!-- Boca con labios de caramelo -->
+  <path d="M28 58 Q40 68 52 58" stroke="#880044" stroke-width="3" fill="#ff4488" stroke-linecap="round"/>
+  <ellipse cx="40" cy="61" rx="8" ry="4" fill="#ff66aa"/>
+  <!-- Brazos elegantes -->
+  <path d="M12 52 Q4 44 8 36 Q14 46 18 54 Z" fill="#ff44aa"/>
+  <path d="M68 52 Q76 44 72 36 Q66 46 62 54 Z" fill="#ff44aa"/>
+  <!-- Corazones flotantes alrededor -->
+  <text x="6" y="26" font-size="10" fill="#ff2266" opacity="0.8">♥</text>
+  <text x="66" y="24" font-size="10" fill="#ff2266" opacity="0.8">♥</text>
+  <text x="4" y="58" font-size="8" fill="#ff44aa" opacity="0.7">♥</text>
+  <text x="68" y="60" font-size="8" fill="#ff44aa" opacity="0.7">♥</text>
+  <!-- Mejillas enormes -->
+  <ellipse cx="16" cy="56" rx="7" ry="5" fill="#ffaacc" opacity="0.7"/>
+  <ellipse cx="64" cy="56" rx="7" ry="5" fill="#ffaacc" opacity="0.7"/>
+</svg>

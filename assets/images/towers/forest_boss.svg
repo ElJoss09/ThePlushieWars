@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <!-- Árbol-Dragón del bosque -->
+  <!-- Raíces como base -->
+  <path d="M40 72 Q26 68 18 74" stroke="#2d4a00" stroke-width="6" fill="none"/>
+  <path d="M40 72 Q54 68 62 74" stroke="#2d4a00" stroke-width="6" fill="none"/>
+  <!-- Cuerpo de madera -->
+  <ellipse cx="40" cy="52" rx="26" ry="22" fill="#1a3300"/>
+  <ellipse cx="40" cy="46" rx="24" ry="24" fill="#226600"/>
+  <!-- Corteza con grietas -->
+  <path d="M28 38 Q24 50 28 62" stroke="#1a3300" stroke-width="3" fill="none"/>
+  <path d="M52 38 Q56 50 52 62" stroke="#1a3300" stroke-width="3" fill="none"/>
+  <!-- Cabeza de árbol-monstruo -->
+  <ellipse cx="40" cy="34" rx="20" ry="18" fill="#2a5500"/>
+  <!-- Copa de follaje como cabello -->
+  <ellipse cx="28" cy="20" rx="14" ry="10" fill="#33aa00"/>
+  <ellipse cx="40" cy="14" rx="16" ry="11" fill="#44cc00"/>
+  <ellipse cx="52" cy="20" rx="14" ry="10" fill="#33aa00"/>
+  <ellipse cx="40" cy="18" rx="10" ry="8" fill="#55dd00"/>
+  <!-- Ojos del dragón de bosque -->
+  <ellipse cx="30" cy="36" rx="10" ry="11" fill="#00ff44"/>
+  <ellipse cx="50" cy="36" rx="10" ry="11" fill="#00ff44"/>
+  <ellipse cx="30" cy="36" rx="6" ry="7" fill="#005522"/>
+  <ellipse cx="50" cy="36" rx="6" ry="7" fill="#005522"/>
+  <ellipse cx="30" cy="36" rx="3" ry="4" fill="#00ff88"/>
+  <ellipse cx="50" cy="36" rx="3" ry="4" fill="#00ff88"/>
+  <circle cx="32" cy="33" r="2.5" fill="white"/>
+  <circle cx="52" cy="33" r="2.5" fill="white"/>
+  <!-- Ceja frondosa malvada -->
+  <path d="M20 28 Q30 22 40 28" stroke="#1a3300" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M40 28 Q50 22 60 28" stroke="#1a3300" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Boca con dientes de palo -->
+  <path d="M24 46 Q40 58 56 46" stroke="#1a3300" stroke-width="3" fill="#33aa00" stroke-linecap="round"/>
+  <line x1="30" y1="48" x2="30" y2="54" stroke="#226600" stroke-width="3"/>
+  <line x1="38" y1="50" x2="38" y2="56" stroke="#226600" stroke-width="3"/>
+  <line x1="46" y1="50" x2="46" y2="56" stroke="#226600" stroke-width="3"/>
+  <!-- Brazos-ramas -->
+  <path d="M16 46 Q8 36 12 28 Q18 40 22 46 Z" fill="#1a4400"/>
+  <path d="M64 46 Q72 36 68 28 Q62 40 58 46 Z" fill="#1a4400"/>
+  <ellipse cx="16" cy="54" rx="6" ry="4" fill="#55dd00" opacity="0.5"/>
+  <ellipse cx="64" cy="54" rx="6" ry="4" fill="#55dd00" opacity="0.5"/>
+</svg>

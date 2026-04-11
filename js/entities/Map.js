@@ -1,52 +1,79 @@
 export class GameMap {
-  constructor(name, cssClass, path) {
+  constructor(name, cssClass, path, towerTypes, enemyTheme) {
     this.name = name;
     this.cssClass = cssClass;
-    this.path = path; // array de {xPct, yPct} — lista secuencial de waypoints
+    this.path = path;
+    this.towerTypes = towerTypes; // ['basic','slow','area'] keys para este mapa
+    this.enemyTheme = enemyTheme; // 'lava' | 'forest' | 'galaxy' | 'candy'
   }
 }
 
-/**
- * Lista secuencial de mapas (Sequential List requerida por el doc).
- * Cada entrada: nombre display, clase CSS, array de waypoints en porcentaje.
- */
 export const MAP_LIST = ["Lava", "Forest", "Galaxy", "Candy"];
 
 export const MAPS = {
-  Lava: new GameMap("Tierra de Lava", "map-lava", [
-    { xPct: 2, yPct: 50 },
-    { xPct: 20, yPct: 50 },
-    { xPct: 20, yPct: 20 },
-    { xPct: 50, yPct: 20 },
-    { xPct: 50, yPct: 80 },
-    { xPct: 80, yPct: 80 },
-    { xPct: 80, yPct: 50 },
-    { xPct: 98, yPct: 50 },
-  ]),
-  Forest: new GameMap("Bosque Plushie", "map-forest", [
-    { xPct: 2, yPct: 30 },
-    { xPct: 35, yPct: 30 },
-    { xPct: 35, yPct: 70 },
-    { xPct: 65, yPct: 70 },
-    { xPct: 65, yPct: 30 },
-    { xPct: 98, yPct: 30 },
-  ]),
-  Galaxy: new GameMap("Carrera Galáctica", "map-galaxy", [
-    { xPct: 2, yPct: 80 },
-    { xPct: 25, yPct: 80 },
-    { xPct: 25, yPct: 20 },
-    { xPct: 50, yPct: 20 },
-    { xPct: 50, yPct: 60 },
-    { xPct: 75, yPct: 60 },
-    { xPct: 75, yPct: 20 },
-    { xPct: 98, yPct: 20 },
-  ]),
-  Candy: new GameMap("Reino de Dulces", "map-candy", [
-    { xPct: 2, yPct: 20 },
-    { xPct: 30, yPct: 20 },
-    { xPct: 30, yPct: 50 },
-    { xPct: 60, yPct: 50 },
-    { xPct: 60, yPct: 80 },
-    { xPct: 98, yPct: 80 },
-  ]),
+  Lava: new GameMap(
+    "Tierra de Lava",
+    "map-lava",
+    [
+      { xPct: 0, yPct: 62 },
+      { xPct: 18, yPct: 62 },
+      { xPct: 18, yPct: 22 },
+      { xPct: 38, yPct: 22 },
+      { xPct: 38, yPct: 78 },
+      { xPct: 62, yPct: 78 },
+      { xPct: 62, yPct: 38 },
+      { xPct: 82, yPct: 38 },
+      { xPct: 82, yPct: 62 },
+      { xPct: 100, yPct: 62 },
+    ],
+    ["lava_basic", "lava_slow", "lava_area"],
+    "lava",
+  ),
+
+  Forest: new GameMap(
+    "Bosque Plushie",
+    "map-forest",
+    [
+      { xPct: 0, yPct: 25 },
+      { xPct: 30, yPct: 25 },
+      { xPct: 30, yPct: 75 },
+      { xPct: 60, yPct: 75 },
+      { xPct: 60, yPct: 25 },
+      { xPct: 100, yPct: 25 },
+    ],
+    ["forest_basic", "forest_slow", "forest_area"],
+    "forest",
+  ),
+
+  Galaxy: new GameMap(
+    "Carrera Galáctica",
+    "map-galaxy",
+    [
+      { xPct: 0, yPct: 80 },
+      { xPct: 22, yPct: 80 },
+      { xPct: 22, yPct: 20 },
+      { xPct: 48, yPct: 20 },
+      { xPct: 48, yPct: 60 },
+      { xPct: 75, yPct: 60 },
+      { xPct: 75, yPct: 20 },
+      { xPct: 100, yPct: 20 },
+    ],
+    ["galaxy_basic", "galaxy_slow", "galaxy_area"],
+    "galaxy",
+  ),
+
+  Candy: new GameMap(
+    "Reino de Dulces",
+    "map-candy",
+    [
+      { xPct: 0, yPct: 18 },
+      { xPct: 28, yPct: 18 },
+      { xPct: 28, yPct: 50 },
+      { xPct: 58, yPct: 50 },
+      { xPct: 58, yPct: 82 },
+      { xPct: 100, yPct: 82 },
+    ],
+    ["candy_basic", "candy_slow", "candy_area"],
+    "candy",
+  ),
 };

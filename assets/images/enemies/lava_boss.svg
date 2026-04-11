@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <!-- Corona de magma -->
+  <polygon points="15,34 20,14 30,26 40,10 50,26 60,14 65,34" fill="#ff4400"/>
+  <polygon points="17,34 22,18 30,28 40,14 50,28 58,18 63,34" fill="#ff6600"/>
+  <!-- Cuerpo dragón de lava -->
+  <ellipse cx="40" cy="56" rx="28" ry="20" fill="#4a1a00"/>
+  <ellipse cx="40" cy="50" rx="26" ry="24" fill="#7a2800"/>
+  <!-- Grietas de magma masivas -->
+  <line x1="26" y1="36" x2="20" y2="68" stroke="#ff6600" stroke-width="4"/>
+  <line x1="40" y1="30" x2="42" y2="70" stroke="#ff4400" stroke-width="3"/>
+  <line x1="54" y1="36" x2="60" y2="68" stroke="#ff6600" stroke-width="4"/>
+  <!-- Ojos de dragón enormes -->
+  <ellipse cx="29" cy="46" rx="11" ry="12" fill="#ff4400"/>
+  <ellipse cx="51" cy="46" rx="11" ry="12" fill="#ff4400"/>
+  <ellipse cx="29" cy="46" rx="7" ry="9" fill="#ff8800"/>
+  <ellipse cx="51" cy="46" rx="7" ry="9" fill="#ff8800"/>
+  <ellipse cx="29" cy="46" rx="4" ry="5" fill="#ffcc00"/>
+  <ellipse cx="51" cy="46" rx="4" ry="5" fill="#ffcc00"/>
+  <!-- Brillo en ojos -->
+  <circle cx="31" cy="43" r="2.5" fill="white"/>
+  <circle cx="53" cy="43" r="2.5" fill="white"/>
+  <!-- Ceja malvada de dragón -->
+  <path d="M18 38 Q29 30 38 36" stroke="#2d0a00" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M42 36 Q51 30 62 38" stroke="#2d0a00" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Boca con fuego -->
+  <path d="M24 60 Q40 72 56 60" stroke="#7a2800" stroke-width="3" fill="#ff4400" stroke-linecap="round"/>
+  <path d="M28 62 Q36 58 40 64 Q44 58 52 62" fill="#ff8800"/>
+  <!-- Alas de lava -->
+  <path d="M14 50 Q4 36 10 26 Q18 38 20 50 Z" fill="#5c2000" opacity="0.8"/>
+  <path d="M66 50 Q76 36 70 26 Q62 38 60 50 Z" fill="#5c2000" opacity="0.8"/>
+  <!-- Cuernos de dragón -->
+  <path d="M24 32 Q16 16 24 20 Q20 28 28 34 Z" fill="#3d1200"/>
+  <path d="M56 32 Q64 16 56 20 Q60 28 52 34 Z" fill="#3d1200"/>
+  <!-- Mejillas de lava glowing -->
+  <ellipse cx="18" cy="54" rx="7" ry="5" fill="#ff6600" opacity="0.5"/>
+  <ellipse cx="62" cy="54" rx="7" ry="5" fill="#ff6600" opacity="0.5"/>
+</svg>

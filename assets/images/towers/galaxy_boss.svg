@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <!-- Señor del Cosmos -->
+  <!-- Cuerpo nebulosa -->
+  <ellipse cx="40" cy="52" rx="28" ry="22" fill="#0d0033"/>
+  <ellipse cx="40" cy="46" rx="26" ry="26" fill="#1a0055"/>
+  <!-- Aura cósmica doble -->
+  <circle cx="40" cy="44" r="34" fill="none" stroke="#aa44ff" stroke-width="2" opacity="0.4" stroke-dasharray="4 5"/>
+  <circle cx="40" cy="44" r="38" fill="none" stroke="#6600ff" stroke-width="1.5" opacity="0.25" stroke-dasharray="2 7"/>
+  <!-- Corona cósmica -->
+  <polygon points="18,30 24,12 32,24 40,8 48,24 56,12 62,30" fill="#6600cc"/>
+  <polygon points="20,30 26,16 32,26 40,12 48,26 54,16 60,30" fill="#8800ff"/>
+  <!-- Cara del cosmos -->
+  <!-- Ojos de galaxia: espirales -->
+  <circle cx="28" cy="44" r="12" fill="#220055"/>
+  <circle cx="52" cy="44" r="12" fill="#220055"/>
+  <circle cx="28" cy="44" r="9" fill="#3300aa"/>
+  <circle cx="52" cy="44" r="9" fill="#3300aa"/>
+  <circle cx="28" cy="44" r="6" fill="#5500cc"/>
+  <circle cx="52" cy="44" r="6" fill="#5500cc"/>
+  <circle cx="28" cy="44" r="3.5" fill="#aa44ff"/>
+  <circle cx="52" cy="44" r="3.5" fill="#aa44ff"/>
+  <circle cx="28" cy="44" r="1.5" fill="white"/>
+  <circle cx="52" cy="44" r="1.5" fill="white"/>
+  <!-- Brillo -->
+  <circle cx="30" cy="40" r="3" fill="white" opacity="0.7"/>
+  <circle cx="54" cy="40" r="3" fill="white" opacity="0.7"/>
+  <!-- Ceja cósmica -->
+  <path d="M16 36 Q28 26 38 34" stroke="#330066" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M42 34 Q52 26 64 36" stroke="#330066" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Boca de agujero negro -->
+  <ellipse cx="40" cy="60" rx="14" ry="6" fill="#000000"/>
+  <ellipse cx="40" cy="60" rx="10" ry="4" fill="#1a0033"/>
+  <!-- Tentáculos de energía oscura -->
+  <path d="M14 56 Q4 50 2 62" stroke="#6600ff" stroke-width="3" fill="none"/>
+  <path d="M66 56 Q76 50 78 62" stroke="#6600ff" stroke-width="3" fill="none"/>
+  <path d="M24 68 Q18 74 16 80" stroke="#4400cc" stroke-width="2.5" fill="none"/>
+  <path d="M56 68 Q62 74 64 80" stroke="#4400cc" stroke-width="2.5" fill="none"/>
+  <!-- Estrellas alrededor -->
+  <circle cx="8" cy="36" r="2" fill="white" opacity="0.9"/>
+  <circle cx="72" cy="32" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="10" cy="64" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="70" cy="66" r="2" fill="white" opacity="0.9"/>
+  <circle cx="40" cy="4" r="2" fill="#cc88ff" opacity="0.8"/>
+</svg>

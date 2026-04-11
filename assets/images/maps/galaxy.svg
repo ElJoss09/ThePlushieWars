@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+  <defs>
+    <radialGradient id="spaceGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a0055"/>
+      <stop offset="100%" stop-color="#000011"/>
+    </radialGradient>
+    <radialGradient id="nebula1" cx="30%" cy="40%" r="40%">
+      <stop offset="0%" stop-color="#440088" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000011" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebula2" cx="70%" cy="60%" r="40%">
+      <stop offset="0%" stop-color="#004488" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000011" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="600" fill="url(#spaceGrad)"/>
+  <rect width="1000" height="600" fill="url(#nebula1)"/>
+  <rect width="1000" height="600" fill="url(#nebula2)"/>
+  
+  <!-- Stars -->
+  <circle cx="45" cy="30" r="1.5" fill="white" opacity="0.9"/>
+  <circle cx="120" cy="80" r="1" fill="white" opacity="0.7"/>
+  <circle cx="200" cy="20" r="2" fill="white" opacity="0.8"/>
+  <circle cx="320" cy="60" r="1" fill="white" opacity="0.9"/>
+  <circle cx="440" cy="40" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="560" cy="15" r="1" fill="white" opacity="0.9"/>
+  <circle cx="650" cy="70" r="2" fill="white" opacity="0.8"/>
+  <circle cx="780" cy="30" r="1" fill="white" opacity="0.7"/>
+  <circle cx="880" cy="55" r="1.5" fill="white" opacity="0.9"/>
+  <circle cx="960" cy="25" r="1" fill="white" opacity="0.8"/>
+  <circle cx="80" cy="160" r="1" fill="white" opacity="0.6"/>
+  <circle cx="350" cy="200" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="700" cy="180" r="1" fill="white" opacity="0.7"/>
+  <circle cx="900" cy="220" r="2" fill="white" opacity="0.6"/>
+  <circle cx="160" cy="320" r="1" fill="white" opacity="0.8"/>
+  <circle cx="420" cy="300" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="580" cy="350" r="1" fill="white" opacity="0.9"/>
+  <circle cx="820" cy="330" r="1.5" fill="white" opacity="0.7"/>
+  <circle cx="50" cy="480" r="1" fill="white" opacity="0.9"/>
+  <circle cx="300" cy="520" r="2" fill="white" opacity="0.6"/>
+  <circle cx="600" cy="500" r="1" fill="white" opacity="0.8"/>
+  <circle cx="850" cy="470" r="1.5" fill="white" opacity="0.7"/>
+  <!-- Colored stars -->
+  <circle cx="250" cy="140" r="2" fill="#88aaff" opacity="0.8"/>
+  <circle cx="700" cy="420" r="2" fill="#ffaa44" opacity="0.7"/>
+  <circle cx="450" cy="500" r="1.5" fill="#ff88aa" opacity="0.8"/>
+  <circle cx="800" cy="100" r="2" fill="#88ffaa" opacity="0.7"/>
+  
+  <!-- Planet in background -->
+  <circle cx="800" cy="420" r="70" fill="#1a1a5c"/>
+  <circle cx="800" cy="420" r="70" fill="none" stroke="#4444aa" stroke-width="2" opacity="0.5"/>
+  <ellipse cx="800" cy="420" rx="95" ry="20" fill="none" stroke="#6666cc" stroke-width="3" opacity="0.4"/>
+  <circle cx="780" cy="400" r="30" fill="#2a2a7c" opacity="0.8"/>
+  
+  <!-- Asteroid -->
+  <ellipse cx="150" cy="500" rx="40" ry="25" fill="#2a2a4a" transform="rotate(-20 150 500)"/>
+  <ellipse cx="120" cy="490" rx="18" ry="12" fill="#333366" transform="rotate(-20 120 490)"/>
+  
+  <!-- PATH - space platform / energy corridor -->
+  <!-- Path: 0,480 → 220,480 → 220,120 → 480,120 → 480,360 → 750,360 → 750,120 → 1000,120 -->
+  <!-- Platform glow -->
+  <polyline points="0,480 220,480 220,120 480,120 480,360 750,360 750,120 1000,120"
+    fill="none" stroke="#220066" stroke-width="80" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Platform base -->
+  <polyline points="0,480 220,480 220,120 480,120 480,360 750,360 750,120 1000,120"
+    fill="none" stroke="#110033" stroke-width="60" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Energy grid -->
+  <polyline points="0,480 220,480 220,120 480,120 480,360 750,360 750,120 1000,120"
+    fill="none" stroke="#4400aa" stroke-width="42" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Energy flow -->
+  <polyline points="0,480 220,480 220,120 480,120 480,360 750,360 750,120 1000,120"
+    fill="none" stroke="#8844ff" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter" opacity="0.7"/>
+  <!-- Bright energy center -->
+  <polyline points="0,480 220,480 220,120 480,120 480,360 750,360 750,120 1000,120"
+    fill="none" stroke="#cc88ff" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.5" stroke-dasharray="15 20"/>
+  
+  <!-- Platform edges -->
+  <polyline points="0,450 220,450 220,90 480,90 480,330 750,330 750,90 1000,90"
+    fill="none" stroke="#6600cc" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.6"/>
+  <polyline points="0,510 220,510 220,150 480,150 480,390 750,390 750,150 1000,150"
+    fill="none" stroke="#6600cc" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.6"/>
+  
+  <!-- Energy nodes at corners -->
+  <circle cx="220" cy="480" r="18" fill="#8844ff" opacity="0.7"/>
+  <circle cx="220" cy="480" r="10" fill="#cc88ff"/>
+  <circle cx="220" cy="120" r="18" fill="#8844ff" opacity="0.7"/>
+  <circle cx="220" cy="120" r="10" fill="#cc88ff"/>
+  <circle cx="480" cy="120" r="18" fill="#8844ff" opacity="0.7"/>
+  <circle cx="480" cy="120" r="10" fill="#cc88ff"/>
+  <circle cx="480" cy="360" r="18" fill="#8844ff" opacity="0.7"/>
+  <circle cx="480" cy="360" r="10" fill="#cc88ff"/>
+  <circle cx="750" cy="360" r="18" fill="#8844ff" opacity="0.7"/>
+  <circle cx="750" cy="360" r="10" fill="#cc88ff"/>
+  <circle cx="750" cy="120" r="18" fill="#8844ff" opacity="0.7"/>
+  <circle cx="750" cy="120" r="10" fill="#cc88ff"/>
+</svg>
