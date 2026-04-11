@@ -1,6 +1,11 @@
-// Definiciones por tema de mapa: tipo de juego (basic/slow/area) + imagen SVG
+/**
+ * Tower - Entidad de torre defensiva
+ * Cada tipo de torre tiene imagen SVG propia acorde al mapa.
+ * Rutas de img relativas al index.html (raíz del proyecto).
+ */
+
 export const TOWER_DEFS = {
-  // LAVA
+  // ── LAVA ──────────────────────────────────────────────────
   lava_basic: {
     role: "basic",
     damage: 22,
@@ -34,7 +39,7 @@ export const TOWER_DEFS = {
     projectile: "💥",
     color: "#ff8800",
   },
-  // BOSQUE
+  // ── BOSQUE ────────────────────────────────────────────────
   forest_basic: {
     role: "basic",
     damage: 22,
@@ -68,7 +73,7 @@ export const TOWER_DEFS = {
     projectile: "🌿",
     color: "#88ff44",
   },
-  // GALAXIA
+  // ── GALAXIA ───────────────────────────────────────────────
   galaxy_basic: {
     role: "basic",
     damage: 22,
@@ -102,7 +107,7 @@ export const TOWER_DEFS = {
     projectile: "🌟",
     color: "#00aaff",
   },
-  // DULCES
+  // ── DULCES ────────────────────────────────────────────────
   candy_basic: {
     role: "basic",
     damage: 22,
@@ -138,12 +143,13 @@ export const TOWER_DEFS = {
   },
 };
 
-const SLOW_FACTOR = 0.6;
-const SLOW_DURATION = 60;
+const SLOW_FACTOR = 0.6; // 40% reducción de velocidad
+const SLOW_DURATION = 60; // ~2 segundos a 30 FPS
 
 export class Tower {
   constructor(type, x, y) {
     const def = TOWER_DEFS[type];
+    if (!def) throw new Error(`Tipo de torre desconocido: ${type}`);
     this.type = type;
     this.role = def.role;
     this.damage = def.damage;
@@ -171,6 +177,7 @@ export class Tower {
     return Math.sqrt(dx * dx + dy * dy) <= this.rangeRadius();
   }
 
+  /** Ataca priorizando el enemigo más avanzado en el path */
   attack(enemies) {
     if (this.ammo <= 0) return null;
     if (this.cooldown > 0) {

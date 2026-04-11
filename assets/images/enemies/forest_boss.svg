@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <!-- Gran Druida del Bosque -->
+  <!-- Raíces tentáculo como pies -->
+  <path d="M40 72 Q26 68 16 75" stroke="#2d4a00" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 72 Q54 68 64 75" stroke="#2d4a00" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M34 70 Q28 76 24 80" stroke="#3d5a00" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M46 70 Q52 76 56 80" stroke="#3d5a00" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Cuerpo de madera anciana -->
+  <ellipse cx="40" cy="54" rx="24" ry="20" fill="#2d1800"/>
+  <ellipse cx="40" cy="50" rx="22" ry="22" fill="#4a2800"/>
+  <!-- Corteza con grietas de energía verde -->
+  <line x1="30" y1="36" x2="26" y2="66" stroke="#44ff00" stroke-width="2.5" opacity="0.8"/>
+  <line x1="40" y1="32" x2="42" y2="70" stroke="#66ff22" stroke-width="2" opacity="0.7"/>
+  <line x1="50" y1="36" x2="54" y2="66" stroke="#44ff00" stroke-width="2.5" opacity="0.8"/>
+  <!-- Barriga con runa verde brillante -->
+  <ellipse cx="40" cy="54" rx="12" ry="10" fill="#1a3300" opacity="0.8"/>
+  <text x="36" y="57" font-size="10" fill="#88ff44">☘</text>
+  <!-- Copa de follaje masiva como cabeza -->
+  <ellipse cx="28" cy="24" rx="14" ry="10" fill="#1a5500"/>
+  <ellipse cx="40" cy="16" rx="18" ry="13" fill="#226600"/>
+  <ellipse cx="52" cy="24" rx="14" ry="10" fill="#1a5500"/>
+  <ellipse cx="40" cy="20" rx="12" ry="10" fill="#2d8800"/>
+  <!-- Flores luminosas en la copa -->
+  <circle cx="28" cy="20" r="4" fill="#ffcc00"/>
+  <circle cx="40" cy="12" r="5" fill="#ffee44"/>
+  <circle cx="52" cy="20" r="4" fill="#ffcc00"/>
+  <circle cx="28" cy="20" r="2" fill="white"/>
+  <circle cx="40" cy="12" r="2.5" fill="white"/>
+  <circle cx="52" cy="20" r="2" fill="white"/>
+  <!-- Cara del druida debajo de la copa -->
+  <ellipse cx="40" cy="34" rx="17" ry="15" fill="#2d5500"/>
+  <!-- Ojos de druida: verdes intensos -->
+  <ellipse cx="30" cy="34" rx="9" ry="10" fill="#00ff44"/>
+  <ellipse cx="50" cy="34" rx="9" ry="10" fill="#00ff44"/>
+  <ellipse cx="30" cy="34" rx="6" ry="7" fill="#004422"/>
+  <ellipse cx="50" cy="34" rx="6" ry="7" fill="#004422"/>
+  <ellipse cx="30" cy="34" rx="3" ry="4" fill="#00ff88"/>
+  <ellipse cx="50" cy="34" rx="3" ry="4" fill="#00ff88"/>
+  <circle cx="32" cy="31" r="2.5" fill="white"/>
+  <circle cx="52" cy="31" r="2.5" fill="white"/>
+  <!-- Cejas de musgo frondoso -->
+  <path d="M22 27 Q30 21 38 27" stroke="#1a3300" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M42 27 Q50 21 58 27" stroke="#1a3300" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Barba de musgo -->
+  <path d="M26 42 Q40 52 54 42" stroke="#1a3300" stroke-width="3" fill="#336600" stroke-linecap="round"/>
+  <path d="M28 46 Q34 50 40 46 Q46 50 52 46" stroke="#226600" stroke-width="2" fill="none"/>
+  <!-- Brazos-ramas poderosos -->
+  <path d="M18 46 Q8 36 10 24 Q16 38 22 46 Z" fill="#2d1800"/>
+  <path d="M62 46 Q72 36 70 24 Q64 38 58 46 Z" fill="#2d1800"/>
+  <!-- Hojas en las ramas -->
+  <ellipse cx="10" cy="30" rx="8" ry="5" fill="#338800" transform="rotate(-30 10 30)"/>
+  <ellipse cx="70" cy="30" rx="8" ry="5" fill="#338800" transform="rotate(30 70 30)"/>
+  <!-- Mejillas de musgo -->
+  <ellipse cx="20" cy="40" rx="6" ry="4" fill="#44aa00" opacity="0.5"/>
+  <ellipse cx="60" cy="40" rx="6" ry="4" fill="#44aa00" opacity="0.5"/>
+  <!-- Aura de bosque -->
+  <circle cx="40" cy="40" r="38" fill="none" stroke="#44ff00" stroke-width="1.5" opacity="0.3" stroke-dasharray="4 6"/>
+</svg>
