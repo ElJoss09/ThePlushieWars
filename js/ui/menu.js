@@ -1,10 +1,9 @@
 /**
- * Menu - Interfaz del menú principal
- * Responsabilidad: construir y controlar la pantalla de selección de mapa.
- * - Generar dinámicamente los botones de mapas desde MAP_LIST
- * - Poblar la tabla de oleadas desde WAVE_DEFINITIONS
- * - Mostrar / ocultar la pantalla de selección
- * - Manejar la transición al juego
+ * Menu - Pantalla de selección de mapa
+ * Responsabilidad:
+ *  - Construir dinámicamente la cuadrícula de mapas desde MAP_LIST
+ *  - Poblar la tabla de oleadas desde WAVE_DEFINITIONS
+ *  - Mostrar / ocultar la pantalla de selección
  */
 import { MAPS, MAP_LIST } from "../entities/Map.js";
 import { WAVE_DEFINITIONS } from "../entities/Wave.js";
@@ -19,36 +18,32 @@ const MAP_DESC = {
 
 export class Menu {
   /**
-   * @param {Function} onMapSelected - callback(mapName) cuando el jugador elige un mapa
+   * @param {Function} onMapSelected - callback(mapName) al elegir mapa
    */
   constructor(onMapSelected) {
     this._onMapSelected = onMapSelected;
   }
 
-  // ── Inicializar el menú al cargar el DOM ──────────────────
+  /** Inicializar: construir grid y tabla al cargar el DOM */
   init() {
     this._buildMapGrid();
     this._buildWaveTable();
   }
 
-  // ── Mostrar pantalla de selección ─────────────────────────
   show() {
     document.getElementById("map-selection").style.display = "flex";
     document.getElementById("game-container").style.display = "none";
     document.getElementById("game-over-overlay").style.display = "none";
   }
 
-  // ── Ocultar pantalla de selección (al iniciar juego) ──────
   hide() {
     document.getElementById("map-selection").style.display = "none";
     document.getElementById("game-container").style.display = "flex";
   }
 
-  // ── Construir botones de mapa ─────────────────────────────
   _buildMapGrid() {
     const grid = document.getElementById("map-grid");
-    grid.innerHTML = ""; // limpiar por si se reconstruye
-
+    grid.innerHTML = "";
     MAP_LIST.forEach((name) => {
       const map = MAPS[name];
       const btn = document.createElement("button");
@@ -62,11 +57,9 @@ export class Menu {
     });
   }
 
-  // ── Construir tabla de oleadas ────────────────────────────
   _buildWaveTable() {
     const tbody = document.getElementById("wave-preview");
     tbody.innerHTML = "";
-
     WAVE_DEFINITIONS.forEach((def) => {
       const tr = document.createElement("tr");
       tr.innerHTML = `

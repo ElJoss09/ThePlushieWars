@@ -1,21 +1,14 @@
 /**
  * HUD - Heads Up Display
- * Responsabilidad: actualizar todos los elementos visuales del juego en tiempo real.
- * - Barra de vida (con color dinámico)
- * - Oleada actual
- * - Puntuación
- * - Conteo de enemigos activos
- * - Registro de eventos (log)
- * - Barras de munición de torres
- * - Pantalla de fin de juego
- * - Efectos visuales: texto flotante, explosiones, proyectiles, vibración
+ * Responsabilidad: todos los elementos visuales durante el juego.
+ *  - Stats: vida, oleada, puntos, conteo de enemigos, oleadas restantes
+ *  - Munición de torres con barra de color
+ *  - Efectos: proyectiles, explosiones, texto flotante, vibración, flash
+ *  - Log de eventos
+ *  - Pantalla de fin de juego con estadísticas
  */
 export class HUD {
-  constructor() {
-    this._logEl = document.getElementById("event-log");
-  }
-
-  // ── Stats del jugador ─────────────────────────────────────
+  // ── Stats del jugador ────────────────────────────────────
   update(game) {
     const hp = game.playerHealth;
     const hpEl = document.getElementById("health");
@@ -25,9 +18,18 @@ export class HUD {
     document.getElementById("wave").textContent = game.currentWave || "-";
     document.getElementById("score").textContent = game.score;
     document.getElementById("cozy-count").textContent = game.enemyQueue.size();
+
+    // Oleadas restantes (usando waveQueue.size())
+    const remaining = game.wavesRemaining();
+    const remEl = document.getElementById("waves-left");
+    if (remEl) remEl.textContent = remaining > 0 ? remaining : "🏆";
+
+    // Torres en juego (usando towerStack.size())
+    const towEl = document.getElementById("tower-count");
+    if (towEl) towEl.textContent = game.towerStack.size();
   }
 
-  // ── Munición de torres ───────────────────────────────────
+  // ── Munición ─────────────────────────────────────────────
   updateAmmo(towers) {
     towers.forEach((t) => {
       const el = document.getElementById("tower-" + t.id);
@@ -53,7 +55,7 @@ export class HUD {
     });
   }
 
-  // ── Proyectil animado ─────────────────────────────────────
+  // ── Proyectil animado ────────────────────────────────────
   spawnProjectile(fromX, fromY, toX, toY, emoji, color) {
     const mapEl = document.getElementById("map");
     const proj = document.createElement("div");
@@ -70,13 +72,12 @@ export class HUD {
     ).onfinish = () => proj.remove();
   }
 
-  // ── Explosión de partículas ───────────────────────────────
+  // ── Explosión de partículas ──────────────────────────────
   spawnExplosion(x, y, isBoss = false) {
     const mapEl = document.getElementById("map");
     const exp = document.createElement("div");
     exp.className = "explosion" + (isBoss ? " boss-explosion" : "");
     exp.style.cssText = `left:${x}px;top:${y}px;`;
-
     const count = isBoss ? 12 : 6;
     for (let i = 0; i < count; i++) {
       const p = document.createElement("div");
@@ -91,7 +92,7 @@ export class HUD {
     setTimeout(() => exp.remove(), 800);
   }
 
-  // ── Texto flotante tipo RPG ───────────────────────────────
+  // ── Texto flotante tipo RPG ──────────────────────────────
   showFloatingText(x, y, text, color = "#fff") {
     const mapEl = document.getElementById("map");
     const el = document.createElement("div");
@@ -102,7 +103,7 @@ export class HUD {
     setTimeout(() => el.remove(), 900);
   }
 
-  // ── Error de colocación ───────────────────────────────────
+  // ── Error de colocación ──────────────────────────────────
   showPlacementError(x, y) {
     const mapEl = document.getElementById("map");
     const el = document.createElement("div");
@@ -113,7 +114,7 @@ export class HUD {
     setTimeout(() => el.remove(), 600);
   }
 
-  // ── Vibración del castillo ────────────────────────────────
+  // ── Vibración del castillo ───────────────────────────────
   shakeCastle() {
     const mapEl = document.getElementById("map");
     mapEl.classList.remove("castle-shake");
@@ -122,29 +123,41 @@ export class HUD {
     setTimeout(() => mapEl.classList.remove("castle-shake"), 500);
   }
 
-  // ── Registro de eventos ───────────────────────────────────
+  // ── Log de eventos ───────────────────────────────────────
   log(msg, type = "info") {
+    const logEl = document.getElementById("event-log");
+    if (!logEl) return;
     const entry = document.createElement("div");
     entry.className = "log-entry " + type;
     entry.textContent = msg;
-    this._logEl.prepend(entry);
-    while (this._logEl.children.length > 30) this._logEl.lastChild.remove();
+    logEl.prepend(entry);
+    while (logEl.children.length > 30) logEl.lastChild.remove();
   }
 
-  // ── Pantalla de fin de juego ──────────────────────────────
-  showEndScreen(win, score) {
+  // ── Pantalla de fin con estadísticas ─────────────────────
+  showEndScreen(win, game) {
     document.getElementById("overlay-icon").textContent = win ? "🎉" : "💀";
     document.getElementById("overlay-title").textContent = win
       ? "¡Ganaste!"
       : "¡Juego Terminado!";
     document.getElementById("overlay-msg").textContent = win
       ? "¡Base defendida con éxito!"
-      : "¡Los enemigos llegaron a tu base!";
-    document.getElementById("overlay-score").textContent = score;
+      : "¡Los Cozies llegaron a tu base!";
+    document.getElementById("overlay-score").textContent = game.score;
+
+    // Estadísticas adicionales
+    const statsEl = document.getElementById("overlay-stats");
+    if (statsEl) {
+      statsEl.innerHTML = `
+        <div class="stat-row"><span>🌊 Oleadas completadas</span><strong>${game.currentWave} / ${game.waveList.length}</strong></div>
+        <div class="stat-row"><span>💥 Cozies eliminados</span><strong>${game.totalKilled}</strong></div>
+        <div class="stat-row"><span>🏰 Torres colocadas</span><strong>${game.towersPlaced}</strong></div>
+        <div class="stat-row"><span>❤️ Vida restante</span><strong>${game.playerHealth}</strong></div>
+      `;
+    }
     document.getElementById("game-over-overlay").style.display = "flex";
   }
 
-  // ── Ocultar pantalla de fin ───────────────────────────────
   hideEndScreen() {
     document.getElementById("game-over-overlay").style.display = "none";
   }

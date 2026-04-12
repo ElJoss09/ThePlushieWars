@@ -1,11 +1,16 @@
 /**
- * Tower - Entidad de torre defensiva
- * Cada tipo de torre tiene imagen SVG propia acorde al mapa.
+ * Tower - Torre defensiva
+ * Cada tipo tiene imagen, proyectil y stats únicos por mapa.
  * Rutas de img relativas al index.html (raíz del proyecto).
+ *
+ * Roles:
+ *  basic → disparo single-target al enemigo más avanzado
+ *  slow  → disparo + efecto ralentización 40% por 2 segundos
+ *  area  → golpea a TODOS los Cozies en rango simultáneamente
  */
 
 export const TOWER_DEFS = {
-  // ── LAVA ──────────────────────────────────────────────────
+  // ── LAVA ────────────────────────────────────────────────────
   lava_basic: {
     role: "basic",
     damage: 22,
@@ -16,6 +21,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/lava_basic.svg",
     projectile: "🔥",
     color: "#ff4400",
+    desc: "Dispara bolas de magma al enemigo más avanzado.",
   },
   lava_slow: {
     role: "slow",
@@ -27,6 +33,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/lava_slow.svg",
     projectile: "💧",
     color: "#4488ff",
+    desc: "Ralentiza al objetivo un 40% por 2 segundos.",
   },
   lava_area: {
     role: "area",
@@ -38,8 +45,9 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/lava_area.svg",
     projectile: "💥",
     color: "#ff8800",
+    desc: "Explota dañando a TODOS los enemigos en rango.",
   },
-  // ── BOSQUE ────────────────────────────────────────────────
+  // ── BOSQUE ──────────────────────────────────────────────────
   forest_basic: {
     role: "basic",
     damage: 22,
@@ -50,6 +58,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/forest_basic.svg",
     projectile: "🍃",
     color: "#44cc00",
+    desc: "Lanza hojas afiladas al enemigo más cercano al castillo.",
   },
   forest_slow: {
     role: "slow",
@@ -61,6 +70,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/forest_slow.svg",
     projectile: "❄️",
     color: "#88ddff",
+    desc: "Congela al objetivo reduciendo su velocidad.",
   },
   forest_area: {
     role: "area",
@@ -72,8 +82,9 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/forest_area.svg",
     projectile: "🌿",
     color: "#88ff44",
+    desc: "Libera esporas venenosas que afectan a todos en rango.",
   },
-  // ── GALAXIA ───────────────────────────────────────────────
+  // ── GALAXIA ─────────────────────────────────────────────────
   galaxy_basic: {
     role: "basic",
     damage: 22,
@@ -84,6 +95,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/galaxy_basic.svg",
     projectile: "⚡",
     color: "#4444ff",
+    desc: "Dispara un rayo láser de alta precisión.",
   },
   galaxy_slow: {
     role: "slow",
@@ -95,6 +107,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/galaxy_slow.svg",
     projectile: "🌀",
     color: "#aa44ff",
+    desc: "Distorsiona el espacio-tiempo ralentizando al objetivo.",
   },
   galaxy_area: {
     role: "area",
@@ -106,8 +119,9 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/galaxy_area.svg",
     projectile: "🌟",
     color: "#00aaff",
+    desc: "Descarga plasma ionizado en área.",
   },
-  // ── DULCES ────────────────────────────────────────────────
+  // ── DULCES ──────────────────────────────────────────────────
   candy_basic: {
     role: "basic",
     damage: 22,
@@ -118,6 +132,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/candy_basic.svg",
     projectile: "🍬",
     color: "#ff66aa",
+    desc: "Lanza caramelos con sorprendente precisión.",
   },
   candy_slow: {
     role: "slow",
@@ -129,6 +144,7 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/candy_slow.svg",
     projectile: "🍭",
     color: "#ffaaee",
+    desc: "Pega al enemigo con gominola, ralentizándolo.",
   },
   candy_area: {
     role: "area",
@@ -140,10 +156,11 @@ export const TOWER_DEFS = {
     img: "assets/images/towers/candy_area.svg",
     projectile: "🎂",
     color: "#ff44aa",
+    desc: "Explota en confeti dañando a todos en rango.",
   },
 };
 
-const SLOW_FACTOR = 0.6; // 40% reducción de velocidad
+const SLOW_FACTOR = 0.6; // 40% de reducción de velocidad
 const SLOW_DURATION = 60; // ~2 segundos a 30 FPS
 
 export class Tower {
@@ -155,6 +172,7 @@ export class Tower {
     this.damage = def.damage;
     this.range = def.range;
     this.label = def.label;
+    this.desc = def.desc;
     this.img = def.img;
     this.projectile = def.projectile;
     this.color = def.color;
@@ -177,13 +195,17 @@ export class Tower {
     return Math.sqrt(dx * dx + dy * dy) <= this.rangeRadius();
   }
 
-  /** Ataca priorizando el enemigo más avanzado en el path */
+  /**
+   * Intenta disparar. Retorna array de hits o null si no disparó.
+   * Prioriza el Cozy más avanzado en el path (más peligroso).
+   * Consume 1 bala y resetea cooldown.
+   */
   attack(enemies) {
-    if (this.ammo <= 0) return null;
+    if (this.ammo <= 0) return null; // sin munición
     if (this.cooldown > 0) {
       this.cooldown--;
       return null;
-    }
+    } // en recarga
 
     const inRange = enemies
       .filter((e) => e.alive && this.canReach(e))

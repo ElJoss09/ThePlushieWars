@@ -1,43 +1,39 @@
+/**
+ * Cozy - Entidad enemiga (nomenclatura obligatoria según el enunciado)
+ * Sigue un path predefinido con interpolación suave pixel a pixel.
+ * Puede recibir efecto de ralentización (slow) de torres tipo 'slow'.
+ */
 export class Cozy {
   constructor(type, hp, speed = 7, isBoss = false) {
     this.type = type;
     this.isBoss = isBoss;
     this.maxHealth = hp;
     this.health = hp;
-    this.baseSpeed = speed; // velocidad original (para restaurar tras slow)
-    this.currentSpeed = speed; // velocidad actual (puede estar reducida)
+    this.baseSpeed = speed; // velocidad original (px/tick)
+    this.currentSpeed = speed; // velocidad actual (reducida por slow)
     this.slowTimer = 0; // ticks restantes de efecto slow
-    this.pathIndex = 0;
+    this.pathIndex = 0; // índice del waypoint actual
     this.progress = 0; // 0..1 dentro del segmento actual
     this.x = 0;
     this.y = 0;
     this.alive = true;
     this.reachedEnd = false;
     this.id = Math.random().toString(36).slice(2);
-    this._spawnDelay = 0;
+    this._spawnDelay = 0; // ticks hasta que aparece en pantalla
   }
 
-  takeDamage(damage) {
-    this.health = Math.max(0, this.health - damage);
-    if (this.health <= 0) this.alive = false;
-  }
-
-  /**
-   * Aplica efecto de ralentización (slow).
-   * @param {number} factor   - multiplicador de velocidad (ej. 0.6 = 40% más lento)
-   * @param {number} duration - duración en ticks (~30 ticks = 1 segundo a 30 FPS)
-   */
+  /** Aplica efecto slow: reduce velocidad por N ticks */
   applySlow(factor, duration) {
     this.currentSpeed = this.baseSpeed * factor;
     this.slowTimer = duration;
   }
 
-  /** Actualiza el timer de slow cada tick */
+  /** Descuenta un tick del slow y restaura velocidad al expirar */
   tickSlow() {
     if (this.slowTimer > 0) {
       this.slowTimer--;
       if (this.slowTimer === 0) {
-        this.currentSpeed = this.baseSpeed; // restaurar velocidad
+        this.currentSpeed = this.baseSpeed;
       }
     }
   }
@@ -46,11 +42,19 @@ export class Cozy {
     return this.slowTimer > 0;
   }
 
+  takeDamage(damage) {
+    this.health = Math.max(0, this.health - damage);
+    if (this.health <= 0) this.alive = false;
+  }
+
   healthPercent() {
     return this.health / this.maxHealth;
   }
 
-  /** Avanza por el path con interpolación suave usando currentSpeed */
+  /**
+   * Avanza por el path usando interpolación suave (px/tick).
+   * Retorna true si llegó al final del camino.
+   */
   advance(path) {
     if (this.reachedEnd) return true;
 

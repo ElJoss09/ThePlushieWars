@@ -1,13 +1,22 @@
+/**
+ * GameMap - Mapa del juego
+ * Lista secuencial de mapas disponibles (MAP_LIST).
+ * Cada mapa define:
+ *  - path: waypoints en porcentaje (xPct, yPct) → convertidos a px en main.js
+ *  - towerTypes: las 3 torres disponibles en este mapa
+ *  - enemyTheme: el tema de Cozies que aparecen
+ */
 export class GameMap {
   constructor(name, cssClass, path, towerTypes, enemyTheme) {
     this.name = name;
     this.cssClass = cssClass;
     this.path = path;
-    this.towerTypes = towerTypes; // ['basic','slow','area'] keys para este mapa
-    this.enemyTheme = enemyTheme; // 'lava' | 'forest' | 'galaxy' | 'candy'
+    this.towerTypes = towerTypes;
+    this.enemyTheme = enemyTheme;
   }
 }
 
+/** Lista secuencial de mapas (Sequential List requerida por el doc) */
 export const MAP_LIST = ["Lava", "Forest", "Galaxy", "Candy"];
 
 export const MAPS = {

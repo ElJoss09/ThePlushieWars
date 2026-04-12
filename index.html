@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- ═══════════════════ MENÚ PRINCIPAL ═══════════════════ -->
     <div id="map-selection">
       <div class="menu-card">
         <div class="menu-title">
@@ -18,7 +19,9 @@
           <h1>The Plushie Wars</h1>
           <p class="subtitle">Elige tu campo de batalla</p>
         </div>
+        <!-- Cuadrícula de mapas — construida dinámicamente por Menu.js -->
         <div class="map-grid" id="map-grid"></div>
+        <!-- Tabla de oleadas — construida dinámicamente por Menu.js -->
         <div class="wave-preview-section">
           <h3>📊 Oleadas</h3>
           <table class="wave-table">
@@ -36,45 +39,66 @@
       </div>
     </div>
 
+    <!-- ═══════════════════ JUEGO ═══════════════════════════ -->
     <div id="game-container" style="display: none">
+      <!-- HUD SUPERIOR: vida, oleada, puntos, enemigos, stats de pilas -->
       <div id="top-hud">
         <div class="hud-pill">
           <span class="hud-icon">❤️</span>
           <div class="hud-info">
-            <span class="hud-label">Vida</span
-            ><span class="hud-value" id="health">100</span>
+            <span class="hud-label">Vida</span>
+            <span class="hud-value" id="health">100</span>
           </div>
         </div>
         <div class="hud-pill">
           <span class="hud-icon">🌊</span>
           <div class="hud-info">
-            <span class="hud-label">Oleada</span
-            ><span class="hud-value" id="wave">-</span>
+            <span class="hud-label">Oleada</span>
+            <span class="hud-value" id="wave">-</span>
           </div>
         </div>
         <div class="hud-pill">
           <span class="hud-icon">⭐</span>
           <div class="hud-info">
-            <span class="hud-label">Puntos</span
-            ><span class="hud-value" id="score">0</span>
+            <span class="hud-label">Puntos</span>
+            <span class="hud-value" id="score">0</span>
           </div>
         </div>
         <div class="hud-pill">
           <span class="hud-icon">🧸</span>
           <div class="hud-info">
-            <span class="hud-label">Enemigos</span
-            ><span class="hud-value" id="cozy-count">0</span>
+            <span class="hud-label">Cozies</span>
+            <span class="hud-value" id="cozy-count">0</span>
+          </div>
+        </div>
+        <!-- Oleadas restantes (waveQueue.size()) -->
+        <div class="hud-pill">
+          <span class="hud-icon">📋</span>
+          <div class="hud-info">
+            <span class="hud-label">Oleadas</span>
+            <span class="hud-value" id="waves-left">6</span>
+          </div>
+        </div>
+        <!-- Torres activas (towerStack.size()) -->
+        <div class="hud-pill">
+          <span class="hud-icon">🏰</span>
+          <div class="hud-info">
+            <span class="hud-label">Torres</span>
+            <span class="hud-value" id="tower-count">0</span>
           </div>
         </div>
       </div>
 
       <div id="game-area">
+        <!-- PANEL LATERAL -->
         <div id="side-panel">
+          <!-- Torres disponibles (dinámico por mapa) -->
           <div class="panel-section" id="tower-panel">
             <h3 class="panel-title">🏰 Torres</h3>
             <div id="tower-list"></div>
           </div>
 
+          <!-- Historial undo/redo (Pila) -->
           <div class="panel-section">
             <h3 class="panel-title">🔄 Historial</h3>
             <div class="undo-redo-btns">
@@ -83,7 +107,7 @@
             </div>
           </div>
 
-          <!-- SINGLE BUTTON: just send wave, no "placement phase" -->
+          <!-- Controles de oleada y menú -->
           <div class="panel-section">
             <button id="btn-wave" onclick="startNextWave()">
               🌊 Enviar Oleada
@@ -91,12 +115,14 @@
             <button id="btn-menu" onclick="goToMenu()">🏠 Menú</button>
           </div>
 
+          <!-- Registro de eventos -->
           <div class="panel-section">
             <h3 class="panel-title">📋 Registro</h3>
             <div id="event-log"></div>
           </div>
         </div>
 
+        <!-- MAPA -->
         <div id="map-wrapper">
           <div id="map">
             <svg
@@ -117,12 +143,17 @@
       </div>
     </div>
 
+    <!-- ═══════════════════ PANTALLA FINAL ══════════════════ -->
     <div id="game-over-overlay" style="display: none">
       <div class="overlay-card">
         <div id="overlay-icon">💀</div>
         <h2 id="overlay-title">Juego Terminado</h2>
-        <p id="overlay-msg">¡Los enemigos arrasaron tu base!</p>
-        <p>Puntuación: <strong id="overlay-score">0</strong></p>
+        <p id="overlay-msg">¡Los Cozies llegaron a tu base!</p>
+        <p class="final-score">
+          Puntuación: <strong id="overlay-score">0</strong>
+        </p>
+        <!-- Estadísticas del juego (rellenadas por HUD) -->
+        <div id="overlay-stats"></div>
         <button onclick="goToMenu()">🏠 Volver al Menú</button>
       </div>
     </div>
