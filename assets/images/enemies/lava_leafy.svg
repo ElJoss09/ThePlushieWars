@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cuerpo hoja ígnea -->
+  <ellipse cx="32" cy="36" rx="20" ry="22" fill="#bf360c"/>
+  <ellipse cx="32" cy="34" rx="18" ry="20" fill="#d84315"/>
+  <!-- Textura hoja ardiente -->
+  <line x1="32" y1="16" x2="32" y2="52" stroke="#ff7043" stroke-width="2" opacity="0.6"/>
+  <line x1="24" y1="24" x2="32" y2="30" stroke="#ff7043" stroke-width="1.5" opacity="0.5"/>
+  <line x1="40" y1="24" x2="32" y2="30" stroke="#ff7043" stroke-width="1.5" opacity="0.5"/>
+  <line x1="22" y1="34" x2="32" y2="38" stroke="#ff5722" stroke-width="1.5" opacity="0.5"/>
+  <line x1="42" y1="34" x2="32" y2="38" stroke="#ff5722" stroke-width="1.5" opacity="0.5"/>
+  <!-- Ojos kawaii -->
+  <ellipse cx="24" cy="32" rx="8" ry="9" fill="white"/>
+  <ellipse cx="40" cy="32" rx="8" ry="9" fill="white"/>
+  <ellipse cx="26" cy="32" rx="5" ry="6" fill="#1a1a2e"/>
+  <ellipse cx="42" cy="32" rx="5" ry="6" fill="#1a1a2e"/>
+  <circle cx="28" cy="29" r="2" fill="white"/>
+  <circle cx="44" cy="29" r="2" fill="white"/>
+  <!-- Boca -->
+  <path d="M25 44 Q32 50 39 44" stroke="#bf360c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Mejillas -->
+  <ellipse cx="16" cy="38" rx="5" ry="3" fill="#ff7043" opacity="0.6"/>
+  <ellipse cx="48" cy="38" rx="5" ry="3" fill="#ff7043" opacity="0.6"/>
+  <!-- Punta hoja encendida -->
+  <polygon points="32,14 28,6 32,2 36,6" fill="#ff6d00"/>
+  <circle cx="32" cy="4" r="3" fill="#ffab40"/>
+</svg>

@@ -1,22 +1,19 @@
 /**
  * GameMap - Mapa del juego
  * Lista secuencial de mapas disponibles (MAP_LIST).
- * Cada mapa define:
- *  - path: waypoints en porcentaje (xPct, yPct) → convertidos a px en main.js
- *  - towerTypes: las 3 torres disponibles en este mapa
- *  - enemyTheme: el tema de Cozies que aparecen
+ * maxTowers: límite de torres por oleada
  */
 export class GameMap {
-  constructor(name, cssClass, path, towerTypes, enemyTheme) {
+  constructor(name, cssClass, path, towerTypes, enemyTheme, maxTowers) {
     this.name = name;
     this.cssClass = cssClass;
     this.path = path;
     this.towerTypes = towerTypes;
     this.enemyTheme = enemyTheme;
+    this.maxTowers = maxTowers; // máximo de torres activas en el mapa
   }
 }
 
-/** Lista secuencial de mapas (Sequential List requerida por el doc) */
 export const MAP_LIST = ["Lava", "Forest", "Galaxy", "Candy"];
 
 export const MAPS = {
@@ -37,6 +34,7 @@ export const MAPS = {
     ],
     ["lava_basic", "lava_slow", "lava_area"],
     "lava",
+    6,
   ),
 
   Forest: new GameMap(
@@ -52,6 +50,7 @@ export const MAPS = {
     ],
     ["forest_basic", "forest_slow", "forest_area"],
     "forest",
+    5,
   ),
 
   Galaxy: new GameMap(
@@ -69,6 +68,7 @@ export const MAPS = {
     ],
     ["galaxy_basic", "galaxy_slow", "galaxy_area"],
     "galaxy",
+    7,
   ),
 
   Candy: new GameMap(
@@ -84,5 +84,6 @@ export const MAPS = {
     ],
     ["candy_basic", "candy_slow", "candy_area"],
     "candy",
+    5,
   ),
 };

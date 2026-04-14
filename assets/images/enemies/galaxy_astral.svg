@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cola fantasma cósmica -->
+  <path d="M14 40 Q12 52 18 54 Q22 52 22 56 Q26 50 26 56 Q30 50 32 56 Q34 50 38 56 Q38 52 42 56 Q46 52 46 54 Q52 52 50 40" fill="#4527a0"/>
+  <!-- Cuerpo fantasma -->
+  <ellipse cx="32" cy="32" rx="20" ry="24" fill="#512da8"/>
+  <ellipse cx="32" cy="30" rx="18" ry="22" fill="#673ab7"/>
+  <!-- Aura cósmica -->
+  <ellipse cx="32" cy="28" rx="20" ry="22" fill="none" stroke="#7c4dff" stroke-width="2" opacity="0.5"/>
+  <!-- Estrellas en cuerpo -->
+  <circle cx="18" cy="24" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="46" cy="32" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="26" cy="42" r="1" fill="white" opacity="0.7"/>
+  <circle cx="40" cy="20" r="1" fill="white" opacity="0.7"/>
+  <!-- Ojos kawaii -->
+  <ellipse cx="24" cy="28" rx="9" ry="10" fill="white"/>
+  <ellipse cx="40" cy="28" rx="9" ry="10" fill="white"/>
+  <ellipse cx="26" cy="28" rx="6" ry="7" fill="#1a1a2e"/>
+  <ellipse cx="42" cy="28" rx="6" ry="7" fill="#1a1a2e"/>
+  <circle cx="28" cy="25" r="2.5" fill="white"/>
+  <circle cx="44" cy="25" r="2.5" fill="white"/>
+  <!-- Boca -->
+  <path d="M24 40 Q32 47 40 40" stroke="#311b92" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Mejillas -->
+  <ellipse cx="14" cy="34" rx="5" ry="3.5" fill="#b39ddb" opacity="0.6"/>
+  <ellipse cx="50" cy="34" rx="5" ry="3.5" fill="#b39ddb" opacity="0.6"/>
+  <!-- Anillos orbitales corona -->
+  <ellipse cx="32" cy="10" rx="14" ry="5" fill="none" stroke="#7c4dff" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="32" cy="6" r="4" fill="#e040fb"/>
+</svg>

@@ -1,7 +1,6 @@
 /**
  * main.js - Controlador principal
- * Coordina Game, HUD y Menu. Maneja el loop de juego, colocación de torres
- * y comunicación entre módulos.
+ * Coordina Game, HUD y Menu.
  */
 import { Game } from "./game.js";
 import { Tower, TOWER_DEFS } from "./entities/Tower.js";
@@ -9,47 +8,41 @@ import { MAPS } from "./entities/Map.js";
 import { HUD } from "./ui/hud.js";
 import { Menu } from "./ui/menu.js";
 
-// ── Rutas de imágenes (relativas a index.html) ───────────────
 const IMG_ENEMY = (type) => `assets/images/enemies/${type}.svg`;
 const IMG_MAP = (name) => `assets/images/maps/${name.toLowerCase()}.svg`;
+const IMG_PORTAL = (theme) => `assets/images/portal/${theme}_portal.svg`;
+const IMG_CASTLE = () => `assets/images/portal/castle.svg`;
 
-// ── Constantes de validación de colocación ───────────────────
-const MIN_DIST_PATH = 42; // px mínimos desde el camino
-const MIN_DIST_TOWER = 52; // px mínimos entre torres
+const MIN_DIST_PATH = 42;
+const MIN_DIST_TOWER = 52;
 
-// ── Estado global ────────────────────────────────────────────
 let game = null;
 let currentMap = null;
 let selectedType = null;
 let gameInterval = null;
 let resolvedPath = [];
 let castlePos = { x: 0, y: 0 };
+let spawnPos = { x: 0, y: 0 };
 
-// ── Módulos de UI ────────────────────────────────────────────
 const hud = new HUD();
 const menu = new Menu(startGame);
 
-// ── Exponer funciones globales para onclick del HTML ─────────
 window.selectTower = selectTower;
 window.undo = undoTower;
 window.redo = redoTower;
 window.startNextWave = sendWave;
 window.goToMenu = goToMenu;
 
-// ── Inicializar al cargar ─────────────────────────────────────
-window.addEventListener("DOMContentLoaded", () => {
-  menu.init();
-});
+window.addEventListener("DOMContentLoaded", () => menu.init());
 
-// ── Iniciar juego ─────────────────────────────────────────────
+// ── Iniciar juego ─────────────────────────────────────────
 function startGame(mapName) {
   currentMap = MAPS[mapName] || MAPS.Lava;
-  game = new Game(currentMap.enemyTheme);
+  game = new Game(currentMap.enemyTheme, currentMap.maxTowers);
 
   menu.hide();
   hud.hideEndScreen();
 
-  // Fondo del mapa
   const mapEl = document.getElementById("map");
   mapEl.className = "";
   mapEl.style.backgroundImage = `url(${IMG_MAP(mapName)})`;
@@ -57,56 +50,73 @@ function startGame(mapName) {
   mapEl.style.backgroundPosition = "center";
 
   resolvePathPixels();
-  drawPathMarkers();
+  drawMapDecorations(); // portal + castillo
   buildTowerPanel();
 
   mapEl.removeEventListener("click", onMapClick);
   mapEl.addEventListener("click", onMapClick);
 
   clearInterval(gameInterval);
-  gameInterval = setInterval(tick, 33); // ~30 FPS
+  gameInterval = setInterval(tick, 33);
 
-  hud.log(`🎮 ${currentMap.name} — Coloca torres y envía oleadas.`, "info");
   hud.log(
-    `📋 ${game.waveList.length} oleadas · ${currentMap.towerTypes.length} tipos de torres`,
+    `🎮 ${currentMap.name} — Máx. ${currentMap.maxTowers} torres`,
+    "info",
+  );
+  hud.log(
+    `📋 ${game.waveList.length} oleadas · Coloca torres y envía!`,
     "info",
   );
   hud.update(game);
 }
 
-// ── Path en píxeles ──────────────────────────────────────────
+// ── Path y decoraciones ───────────────────────────────────
 function resolvePathPixels() {
   const mapEl = document.getElementById("map");
-  const W = mapEl.offsetWidth;
-  const H = mapEl.offsetHeight;
+  const W = mapEl.offsetWidth,
+    H = mapEl.offsetHeight;
   resolvedPath = currentMap.path.map((p) => ({
     x: (p.xPct / 100) * W,
     y: (p.yPct / 100) * H,
   }));
+  spawnPos = resolvedPath[0];
   castlePos = resolvedPath[resolvedPath.length - 1];
 }
 
-function drawPathMarkers() {
+function drawMapDecorations() {
   const svg = document.getElementById("path-svg");
   svg.innerHTML = "";
-  addMarker(svg, resolvedPath[0], "🚩", "path-start");
-  addMarker(svg, resolvedPath[resolvedPath.length - 1], "🏰", "path-end");
+
+  // Portal de spawn (entrada de enemigos)
+  addImageMarker(
+    svg,
+    spawnPos,
+    IMG_PORTAL(currentMap.enemyTheme),
+    "portal-spawn",
+    56,
+  );
+  // Castillo (destino que los enemigos atacan)
+  addImageMarker(svg, castlePos, IMG_CASTLE(), "castle-marker", 60);
 }
 
-function addMarker(svg, pt, emoji, cls) {
+function addImageMarker(svg, pt, imgSrc, cls, size) {
+  const half = size / 2;
   const fo = document.createElementNS(
     "http://www.w3.org/2000/svg",
     "foreignObject",
   );
-  fo.setAttribute("x", pt.x - 22);
-  fo.setAttribute("y", pt.y - 22);
-  fo.setAttribute("width", 44);
-  fo.setAttribute("height", 44);
-  fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" class="path-marker ${cls}">${emoji}</div>`;
+  fo.setAttribute("x", pt.x - half);
+  fo.setAttribute("y", pt.y - half);
+  fo.setAttribute("width", size);
+  fo.setAttribute("height", size);
+  fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" class="map-marker ${cls}">
+    <img src="${imgSrc}" width="${size}" height="${size}" alt="${cls}"
+         onerror="this.style.display='none'">
+  </div>`;
   svg.appendChild(fo);
 }
 
-// ── Panel de torres dinámico por mapa ────────────────────────
+// ── Panel de torres ───────────────────────────────────────
 function buildTowerPanel() {
   const list = document.getElementById("tower-list");
   list.innerHTML = "";
@@ -118,7 +128,7 @@ function buildTowerPanel() {
     const btn = document.createElement("button");
     btn.className = "tower-btn";
     btn.id = "btn-tower-" + idx;
-    btn.title = def.desc; // tooltip con descripción de la torre
+    btn.title = def.desc;
     btn.innerHTML = `
       <img src="${def.img}" class="tower-btn-img" alt="${def.label}"
            onerror="this.style.display='none'">
@@ -139,20 +149,13 @@ function selectTower(type, idx) {
     .querySelectorAll(".tower-btn")
     .forEach((b) => b.classList.remove("selected"));
   document.getElementById("btn-tower-" + idx)?.classList.add("selected");
-  // Mostrar descripción en el hint del mapa
   const def = TOWER_DEFS[type];
   if (def)
     document.getElementById("map-hint").textContent =
       `🏰 ${def.label}: ${def.desc}`;
 }
 
-// ── Validación de colocación ─────────────────────────────────
-/**
- * isValidPlacement(x, y)
- * Retorna false si:
- *  1. Está a menos de MIN_DIST_PATH px de cualquier segmento del camino
- *  2. Está a menos de MIN_DIST_TOWER px de cualquier torre existente
- */
+// ── Validación ────────────────────────────────────────────
 function isValidPlacement(x, y) {
   for (let i = 0; i < resolvedPath.length - 1; i++) {
     const A = resolvedPath[i],
@@ -181,6 +184,16 @@ function onMapClick(e) {
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
 
+  // Verificar límite ANTES de validar posición
+  if (game.towerStack.size() >= game.maxTowers) {
+    hud.showLimitError(x, y);
+    hud.log(
+      `⛔ Límite alcanzado: máx. ${game.maxTowers} torres en este mapa.`,
+      "bad",
+    );
+    return;
+  }
+
   if (!isValidPlacement(x, y)) {
     hud.showPlacementError(x, y);
     hud.log("❌ Posición inválida: muy cerca del camino u otra torre.", "bad");
@@ -188,49 +201,52 @@ function onMapClick(e) {
   }
 
   const tower = new Tower(selectedType, x, y);
-  game.placeTower(tower);
+  if (!game.placeTower(tower)) return;
   renderTower(tower);
   hud.log(
-    `🏰 ${tower.label} colocado · 🔫 ${tower.ammo} balas · Torres: ${game.towerStack.size()}`,
+    `🏰 ${tower.label} · 🔫${tower.ammo} · Torres: ${game.towerStack.size()}/${game.maxTowers}`,
     "good",
   );
   hud.updateAmmo(game.towers);
   hud.update(game);
 }
 
-// ── Undo / Redo ───────────────────────────────────────────────
+// ── Undo / Redo ───────────────────────────────────────────
 function undoTower() {
   const t = game.undo();
   if (t) {
     document.getElementById("tower-" + t.id)?.remove();
     document.getElementById("ring-" + t.id)?.remove();
     hud.log(
-      `↩️ Deshecho: ${t.label} eliminado · Torres: ${game.towerStack.size()}`,
+      `↩️ ${t.label} eliminado · Torres: ${game.towerStack.size()}/${game.maxTowers}`,
       "bad",
     );
     hud.updateAmmo(game.towers);
     hud.update(game);
-  } else {
-    hud.log("⚠️ Nada que deshacer.", "info");
-  }
+  } else hud.log("⚠️ Nada que deshacer.", "info");
 }
 
 function redoTower() {
+  if (game.towerStack.size() >= game.maxTowers) {
+    hud.log(
+      `⛔ No se puede rehacer: límite de ${game.maxTowers} torres alcanzado.`,
+      "bad",
+    );
+    return;
+  }
   const t = game.redo();
   if (t) {
     renderTower(t);
     hud.log(
-      `↪️ Rehecho: ${t.label} restaurado · Torres: ${game.towerStack.size()}`,
+      `↪️ ${t.label} restaurado · Torres: ${game.towerStack.size()}/${game.maxTowers}`,
       "good",
     );
     hud.updateAmmo(game.towers);
     hud.update(game);
-  } else {
-    hud.log("⚠️ Nada que rehacer.", "info");
-  }
+  } else hud.log("⚠️ Nada que rehacer.", "info");
 }
 
-// ── Render de torre ──────────────────────────────────────────
+// ── Render de torre ───────────────────────────────────────
 function renderTower(tower) {
   const mapEl = document.getElementById("map");
   const r = tower.rangeRadius();
@@ -268,7 +284,7 @@ function renderTower(tower) {
   mapEl.appendChild(div);
 }
 
-// ── Enviar oleada ────────────────────────────────────────────
+// ── Enviar oleada ─────────────────────────────────────────
 function sendWave() {
   if (!game) return;
   if (game.waveActive) {
@@ -280,20 +296,19 @@ function sendWave() {
     return;
   }
   const wave = game.spawnNextWave();
-  const remaining = game.wavesRemaining();
   hud.log(
-    `🌊 Oleada ${wave.number}/${game.waveList.length}: ${wave.count} Cozies · HP ${wave.hp}${wave.hasBoss ? " 👹 BOSS!" : ""} · Quedan: ${remaining}`,
+    `🌊 Oleada ${wave.number}/${game.waveList.length}: ${wave.count} Cozies · HP ${wave.hp}${wave.hasBoss ? " 👹 BOSS!" : ""}`,
     "bad",
   );
   hud.update(game);
 }
 
-// ── Game Loop ────────────────────────────────────────────────
+// ── Game Loop ─────────────────────────────────────────────
 function tick() {
   if (!game) return;
+  const { killed, escaped, hits, depletedTowers } = game.tick(resolvedPath);
 
-  const { killed, escaped, hits } = game.tick(resolvedPath);
-
+  // Proyectiles y daño
   hits.forEach((h) => {
     hud.spawnProjectile(h.towerX, h.towerY, h.x, h.y, h.projectile, h.color);
     hud.showFloatingText(
@@ -304,6 +319,7 @@ function tick() {
     );
   });
 
+  // Muertes de Cozies
   killed.forEach((cozy) => {
     hud.spawnExplosion(cozy.x, cozy.y, cozy.isBoss);
     hud.showFloatingText(
@@ -314,10 +330,17 @@ function tick() {
     );
   });
 
+  // Torres sin balas → desaparecen con animación
+  depletedTowers.forEach((t) => {
+    hud.removeTower(t.id);
+    hud.log(`💨 ${t.label} agotada — desapareció del mapa.`, "info");
+  });
+
+  // Enemigos que llegaron al castillo
   escaped.forEach(({ cozy, dmg }) => {
     hud.showFloatingText(
       castlePos.x,
-      castlePos.y - 28,
+      castlePos.y - 30,
       `-${dmg} HP`,
       "#f87171",
     );
@@ -345,14 +368,12 @@ function tick() {
   }
 }
 
-// ── Render de enemigos ───────────────────────────────────────
+// ── Render de enemigos ────────────────────────────────────
 function renderEnemies() {
   const mapEl = document.getElementById("map");
   mapEl.querySelectorAll(".cozy").forEach((el) => el.remove());
-
   for (const cozy of game.enemyQueue.items) {
     if (cozy._spawnDelay > 0) continue;
-
     const div = document.createElement("div");
     div.className =
       "cozy" +
@@ -363,10 +384,7 @@ function renderEnemies() {
     const img = document.createElement("img");
     img.src = IMG_ENEMY(cozy.type);
     img.className = "cozy-img";
-    img.alt = cozy.type;
-    img.onerror = () => {
-      img.style.display = "none";
-    };
+    img.onerror = () => (img.style.display = "none");
     div.appendChild(img);
 
     const hpBar = document.createElement("div");
@@ -385,12 +403,11 @@ function renderEnemies() {
       si.textContent = "❄️";
       div.appendChild(si);
     }
-
     mapEl.appendChild(div);
   }
 }
 
-// ── Ir al menú ───────────────────────────────────────────────
+// ── Ir al menú ────────────────────────────────────────────
 function goToMenu() {
   clearInterval(gameInterval);
   game = null;

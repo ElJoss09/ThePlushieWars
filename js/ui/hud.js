@@ -1,14 +1,8 @@
 /**
  * HUD - Heads Up Display
  * Responsabilidad: todos los elementos visuales durante el juego.
- *  - Stats: vida, oleada, puntos, conteo de enemigos, oleadas restantes
- *  - Munición de torres con barra de color
- *  - Efectos: proyectiles, explosiones, texto flotante, vibración, flash
- *  - Log de eventos
- *  - Pantalla de fin de juego con estadísticas
  */
 export class HUD {
-  // ── Stats del jugador ────────────────────────────────────
   update(game) {
     const hp = game.playerHealth;
     const hpEl = document.getElementById("health");
@@ -19,17 +13,36 @@ export class HUD {
     document.getElementById("score").textContent = game.score;
     document.getElementById("cozy-count").textContent = game.enemyQueue.size();
 
-    // Oleadas restantes (usando waveQueue.size())
-    const remaining = game.wavesRemaining();
     const remEl = document.getElementById("waves-left");
-    if (remEl) remEl.textContent = remaining > 0 ? remaining : "🏆";
+    if (remEl)
+      remEl.textContent =
+        game.wavesRemaining() > 0 ? game.wavesRemaining() : "🏆";
 
-    // Torres en juego (usando towerStack.size())
     const towEl = document.getElementById("tower-count");
-    if (towEl) towEl.textContent = game.towerStack.size();
+    if (towEl)
+      towEl.textContent = `${game.towerStack.size()}/${game.maxTowers}`;
+
+    // Barra y HP del castillo
+    const castleHpEl = document.getElementById("castle-hp-value");
+    const castleFill = document.getElementById("castle-hp-fill");
+    if (castleHpEl) castleHpEl.textContent = game.castleHealth;
+    if (castleFill) {
+      const pct = game.castleHealth;
+      castleFill.style.width = pct + "%";
+      castleFill.style.background =
+        pct > 60 ? "#4ade80" : pct > 30 ? "#facc15" : "#f87171";
+    }
+
+    // Límite de torres: resaltar botón si está lleno
+    const towerPanel = document.getElementById("tower-panel");
+    if (towerPanel) {
+      towerPanel.classList.toggle(
+        "tower-limit-reached",
+        game.towerStack.size() >= game.maxTowers,
+      );
+    }
   }
 
-  // ── Munición ─────────────────────────────────────────────
   updateAmmo(towers) {
     towers.forEach((t) => {
       const el = document.getElementById("tower-" + t.id);
@@ -43,7 +56,6 @@ export class HUD {
     });
   }
 
-  // ── Flash de torres al disparar ──────────────────────────
   flashTowers(towers) {
     towers.forEach((t) => {
       if (t.ammo <= 0) return;
@@ -55,7 +67,19 @@ export class HUD {
     });
   }
 
-  // ── Proyectil animado ────────────────────────────────────
+  // Animación de torre desapareciendo (ammo = 0)
+  removeTower(towerId) {
+    const el = document.getElementById("tower-" + towerId);
+    const ring = document.getElementById("ring-" + towerId);
+    if (el) {
+      el.classList.add("tower-dying");
+      setTimeout(() => {
+        el.remove();
+        ring?.remove();
+      }, 600);
+    }
+  }
+
   spawnProjectile(fromX, fromY, toX, toY, emoji, color) {
     const mapEl = document.getElementById("map");
     const proj = document.createElement("div");
@@ -72,27 +96,24 @@ export class HUD {
     ).onfinish = () => proj.remove();
   }
 
-  // ── Explosión de partículas ──────────────────────────────
   spawnExplosion(x, y, isBoss = false) {
     const mapEl = document.getElementById("map");
     const exp = document.createElement("div");
     exp.className = "explosion" + (isBoss ? " boss-explosion" : "");
     exp.style.cssText = `left:${x}px;top:${y}px;`;
-    const count = isBoss ? 12 : 6;
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < (isBoss ? 12 : 6); i++) {
       const p = document.createElement("div");
       p.className = "exp-particle";
       exp.appendChild(p);
     }
-    const center = document.createElement("div");
-    center.className = "exp-center";
-    center.textContent = isBoss ? "💥👹💥" : "💥";
-    exp.appendChild(center);
+    const c = document.createElement("div");
+    c.className = "exp-center";
+    c.textContent = isBoss ? "💥👹💥" : "💥";
+    exp.appendChild(c);
     mapEl.appendChild(exp);
     setTimeout(() => exp.remove(), 800);
   }
 
-  // ── Texto flotante tipo RPG ──────────────────────────────
   showFloatingText(x, y, text, color = "#fff") {
     const mapEl = document.getElementById("map");
     const el = document.createElement("div");
@@ -103,7 +124,6 @@ export class HUD {
     setTimeout(() => el.remove(), 900);
   }
 
-  // ── Error de colocación ──────────────────────────────────
   showPlacementError(x, y) {
     const mapEl = document.getElementById("map");
     const el = document.createElement("div");
@@ -114,16 +134,30 @@ export class HUD {
     setTimeout(() => el.remove(), 600);
   }
 
-  // ── Vibración del castillo ───────────────────────────────
+  showLimitError(x, y) {
+    const mapEl = document.getElementById("map");
+    const el = document.createElement("div");
+    el.className = "placement-error limit-error";
+    el.textContent = "⛔";
+    el.style.cssText = `left:${x}px;top:${y}px;`;
+    mapEl.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+  }
+
   shakeCastle() {
     const mapEl = document.getElementById("map");
     mapEl.classList.remove("castle-shake");
     void mapEl.offsetWidth;
     mapEl.classList.add("castle-shake");
+    // Flash rojo en el castillo del HUD
+    const castleEl = document.getElementById("castle-hud");
+    if (castleEl) {
+      castleEl.classList.add("castle-hit");
+      setTimeout(() => castleEl.classList.remove("castle-hit"), 400);
+    }
     setTimeout(() => mapEl.classList.remove("castle-shake"), 500);
   }
 
-  // ── Log de eventos ───────────────────────────────────────
   log(msg, type = "info") {
     const logEl = document.getElementById("event-log");
     if (!logEl) return;
@@ -134,24 +168,22 @@ export class HUD {
     while (logEl.children.length > 30) logEl.lastChild.remove();
   }
 
-  // ── Pantalla de fin con estadísticas ─────────────────────
   showEndScreen(win, game) {
     document.getElementById("overlay-icon").textContent = win ? "🎉" : "💀";
     document.getElementById("overlay-title").textContent = win
       ? "¡Ganaste!"
       : "¡Juego Terminado!";
     document.getElementById("overlay-msg").textContent = win
-      ? "¡Base defendida con éxito!"
+      ? "¡Base defendida!"
       : "¡Los Cozies llegaron a tu base!";
     document.getElementById("overlay-score").textContent = game.score;
-
-    // Estadísticas adicionales
     const statsEl = document.getElementById("overlay-stats");
     if (statsEl) {
       statsEl.innerHTML = `
-        <div class="stat-row"><span>🌊 Oleadas completadas</span><strong>${game.currentWave} / ${game.waveList.length}</strong></div>
+        <div class="stat-row"><span>🌊 Oleadas completadas</span><strong>${game.currentWave}/${game.waveList.length}</strong></div>
         <div class="stat-row"><span>💥 Cozies eliminados</span><strong>${game.totalKilled}</strong></div>
         <div class="stat-row"><span>🏰 Torres colocadas</span><strong>${game.towersPlaced}</strong></div>
+        <div class="stat-row"><span>🏯 Vida del castillo</span><strong>${game.castleHealth}/100</strong></div>
         <div class="stat-row"><span>❤️ Vida restante</span><strong>${game.playerHealth}</strong></div>
       `;
     }

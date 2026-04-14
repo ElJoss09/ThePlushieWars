@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cola fantasma dulce -->
+  <path d="M14 40 Q12 52 18 54 Q22 52 22 56 Q26 50 26 56 Q30 50 32 56 Q34 50 38 56 Q38 52 42 56 Q46 52 46 54 Q52 52 50 40" fill="#ad1457"/>
+  <!-- Cuerpo fantasma -->
+  <ellipse cx="32" cy="32" rx="20" ry="24" fill="#c2185b"/>
+  <ellipse cx="32" cy="30" rx="18" ry="22" fill="#e91e63"/>
+  <!-- Aura dulce -->
+  <ellipse cx="32" cy="28" rx="20" ry="22" fill="none" stroke="#ff80ab" stroke-width="2" opacity="0.5"/>
+  <!-- Chispas de colores flotantes -->
+  <circle cx="16" cy="20" r="2" fill="#ffeb3b" opacity="0.8"/>
+  <circle cx="48" cy="18" r="2" fill="#00bcd4" opacity="0.8"/>
+  <circle cx="12" cy="34" r="1.5" fill="#7c4dff" opacity="0.7"/>
+  <circle cx="52" cy="36" r="1.5" fill="#ff9800" opacity="0.7"/>
+  <!-- Ojos kawaii -->
+  <ellipse cx="24" cy="28" rx="9" ry="10" fill="white"/>
+  <ellipse cx="40" cy="28" rx="9" ry="10" fill="white"/>
+  <ellipse cx="26" cy="28" rx="6" ry="7" fill="#1a1a2e"/>
+  <ellipse cx="42" cy="28" rx="6" ry="7" fill="#1a1a2e"/>
+  <circle cx="28" cy="25" r="2.5" fill="white"/>
+  <circle cx="44" cy="25" r="2.5" fill="white"/>
+  <!-- Boca -->
+  <path d="M24 40 Q32 47 40 40" stroke="#880e4f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Mejillas -->
+  <ellipse cx="14" cy="34" rx="5" ry="3.5" fill="#f48fb1" opacity="0.6"/>
+  <ellipse cx="50" cy="34" rx="5" ry="3.5" fill="#f48fb1" opacity="0.6"/>
+  <!-- Corona de caramelos -->
+  <circle cx="22" cy="8" r="4" fill="#ff4081"/>
+  <circle cx="32" cy="5" r="5" fill="#ff80ab"/>
+  <circle cx="42" cy="8" r="4" fill="#ff4081"/>
+  <circle cx="32" cy="5" r="2.5" fill="white"/>
+</svg>

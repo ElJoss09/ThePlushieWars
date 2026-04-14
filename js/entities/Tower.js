@@ -1,16 +1,15 @@
 /**
  * Tower - Torre defensiva
  * Cada tipo tiene imagen, proyectil y stats únicos por mapa.
- * Rutas de img relativas al index.html (raíz del proyecto).
+ * Las torres tienen HP: si se agotan las balas, la torre desaparece.
  *
  * Roles:
  *  basic → disparo single-target al enemigo más avanzado
  *  slow  → disparo + efecto ralentización 40% por 2 segundos
  *  area  → golpea a TODOS los Cozies en rango simultáneamente
  */
-
 export const TOWER_DEFS = {
-  // ── LAVA ────────────────────────────────────────────────────
+  // ── LAVA ──────────────────────────────────────────────────
   lava_basic: {
     role: "basic",
     damage: 22,
@@ -47,7 +46,7 @@ export const TOWER_DEFS = {
     color: "#ff8800",
     desc: "Explota dañando a TODOS los enemigos en rango.",
   },
-  // ── BOSQUE ──────────────────────────────────────────────────
+  // ── BOSQUE ────────────────────────────────────────────────
   forest_basic: {
     role: "basic",
     damage: 22,
@@ -84,7 +83,7 @@ export const TOWER_DEFS = {
     color: "#88ff44",
     desc: "Libera esporas venenosas que afectan a todos en rango.",
   },
-  // ── GALAXIA ─────────────────────────────────────────────────
+  // ── GALAXIA ───────────────────────────────────────────────
   galaxy_basic: {
     role: "basic",
     damage: 22,
@@ -121,7 +120,7 @@ export const TOWER_DEFS = {
     color: "#00aaff",
     desc: "Descarga plasma ionizado en área.",
   },
-  // ── DULCES ──────────────────────────────────────────────────
+  // ── DULCES ────────────────────────────────────────────────
   candy_basic: {
     role: "basic",
     damage: 22,
@@ -160,8 +159,8 @@ export const TOWER_DEFS = {
   },
 };
 
-const SLOW_FACTOR = 0.6; // 40% de reducción de velocidad
-const SLOW_DURATION = 60; // ~2 segundos a 30 FPS
+const SLOW_FACTOR = 0.6;
+const SLOW_DURATION = 60;
 
 export class Tower {
   constructor(type, x, y) {
@@ -177,12 +176,13 @@ export class Tower {
     this.projectile = def.projectile;
     this.color = def.color;
     this.maxAmmo = def.maxAmmo;
-    this.ammo = def.maxAmmo;
+    this.ammo = def.maxAmmo; // munición = "vida" de la torre
     this.fireRate = def.fireRate;
     this.cooldown = 0;
     this.x = x;
     this.y = y;
     this.id = Math.random().toString(36).slice(2);
+    this.depleted = false; // true cuando ammo llega a 0 → desaparece
   }
 
   rangeRadius() {
@@ -195,17 +195,12 @@ export class Tower {
     return Math.sqrt(dx * dx + dy * dy) <= this.rangeRadius();
   }
 
-  /**
-   * Intenta disparar. Retorna array de hits o null si no disparó.
-   * Prioriza el Cozy más avanzado en el path (más peligroso).
-   * Consume 1 bala y resetea cooldown.
-   */
   attack(enemies) {
-    if (this.ammo <= 0) return null; // sin munición
+    if (this.ammo <= 0) return null;
     if (this.cooldown > 0) {
       this.cooldown--;
       return null;
-    } // en recarga
+    }
 
     const inRange = enemies
       .filter((e) => e.alive && this.canReach(e))
@@ -215,8 +210,11 @@ export class Tower {
 
     this.cooldown = this.fireRate;
     this.ammo--;
-    const hits = [];
 
+    // Marcar como agotada si llega a 0
+    if (this.ammo <= 0) this.depleted = true;
+
+    const hits = [];
     if (this.role === "area") {
       inRange.forEach((e) => {
         e.takeDamage(this.damage);

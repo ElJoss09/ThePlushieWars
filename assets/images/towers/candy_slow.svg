@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Base dorada -->
+  <rect x="16" y="50" width="32" height="12" rx="3" fill="#e65100"/>
+  <rect x="20" y="44" width="24" height="10" rx="2" fill="#ef6c00"/>
+  <!-- Torre jarra de miel -->
+  <rect x="22" y="20" width="20" height="28" rx="6" fill="#ffa000"/>
+  <rect x="24" y="22" width="16" height="24" rx="5" fill="#ffb300"/>
+  <!-- Tapa de la jarra -->
+  <ellipse cx="32" cy="20" rx="12" ry="5" fill="#ff8f00"/>
+  <!-- Miel cayendo (slow) -->
+  <path d="M28 44 Q26 50 27 55" stroke="#ff6f00" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <path d="M36 44 Q38 50 37 55" stroke="#ff6f00" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <!-- Tapa decorativa -->
+  <circle cx="32" cy="14" r="5" fill="#ff8f00"/>
+  <circle cx="32" cy="14" r="3" fill="#ffd54f"/>
+  <!-- Cañón de miel -->
+  <rect x="40" y="27" width="14" height="7" rx="3" fill="#e65100"/>
+  <circle cx="54" cy="30" r="4" fill="#ffa000"/>
+  <circle cx="54" cy="30" r="2" fill="#fff9c4"/>
+  <!-- Panal decorativo -->
+  <polygon points="27,28 30,25 33,28 33,32 30,35 27,32" fill="#ff8f00" opacity="0.6"/>
+  <polygon points="33,28 36,25 39,28 39,32 36,35 33,32" fill="#ff8f00" opacity="0.6"/>
+  <ellipse cx="32" cy="60" rx="14" ry="3" fill="#ffa000" opacity="0.5"/>
+</svg>

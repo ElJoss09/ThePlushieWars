@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Base metálica -->
+  <rect x="16" y="50" width="32" height="12" rx="3" fill="#1a237e"/>
+  <rect x="20" y="44" width="24" height="10" rx="2" fill="#283593"/>
+  <!-- Torre hexagonal -->
+  <polygon points="32,18 42,22 42,42 32,46 22,42 22,22" fill="#1565c0"/>
+  <polygon points="32,20 40,24 40,40 32,44 24,40 24,24" fill="#1976d2"/>
+  <!-- Antena cósmica -->
+  <line x1="32" y1="18" x2="32" y2="8" stroke="#7c4dff" stroke-width="2.5"/>
+  <circle cx="32" cy="6" r="4" fill="#7c4dff"/>
+  <circle cx="32" cy="6" r="2" fill="#e040fb"/>
+  <!-- Paneles solares -->
+  <rect x="18" y="24" width="6" height="10" rx="1" fill="#0288d1" opacity="0.8"/>
+  <rect x="40" y="24" width="6" height="10" rx="1" fill="#0288d1" opacity="0.8"/>
+  <!-- Cañón láser -->
+  <rect x="40" y="27" width="14" height="6" rx="3" fill="#0d47a1"/>
+  <ellipse cx="54" cy="30" rx="4" ry="4" fill="#7c4dff"/>
+  <ellipse cx="54" cy="30" rx="2" ry="2" fill="#e040fb"/>
+  <!-- Ventanas/sensores -->
+  <circle cx="27" cy="32" r="3.5" fill="#40c4ff" opacity="0.9"/>
+  <circle cx="37" cy="32" r="3.5" fill="#40c4ff" opacity="0.9"/>
+  <!-- Brillo base -->
+  <ellipse cx="32" cy="60" rx="14" ry="3" fill="#7c4dff" opacity="0.4"/>
+</svg>

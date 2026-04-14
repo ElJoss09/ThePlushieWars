@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cuerpo hoja dulce -->
+  <ellipse cx="32" cy="36" rx="20" ry="22" fill="#880e4f"/>
+  <ellipse cx="32" cy="34" rx="18" ry="20" fill="#ad1457"/>
+  <!-- Nervios de caramelo -->
+  <line x1="32" y1="16" x2="32" y2="54" stroke="#f48fb1" stroke-width="2" opacity="0.6"/>
+  <line x1="24" y1="24" x2="32" y2="30" stroke="#f48fb1" stroke-width="1.5" opacity="0.5"/>
+  <line x1="40" y1="24" x2="32" y2="30" stroke="#f48fb1" stroke-width="1.5" opacity="0.5"/>
+  <line x1="22" y1="34" x2="32" y2="38" stroke="#ff80ab" stroke-width="1.5" opacity="0.5"/>
+  <line x1="42" y1="34" x2="32" y2="38" stroke="#ff80ab" stroke-width="1.5" opacity="0.5"/>
+  <!-- Ojos kawaii -->
+  <ellipse cx="24" cy="32" rx="8" ry="9" fill="white"/>
+  <ellipse cx="40" cy="32" rx="8" ry="9" fill="white"/>
+  <ellipse cx="26" cy="32" rx="5" ry="6" fill="#1a1a2e"/>
+  <ellipse cx="42" cy="32" rx="5" ry="6" fill="#1a1a2e"/>
+  <circle cx="28" cy="29" r="2" fill="white"/>
+  <circle cx="44" cy="29" r="2" fill="white"/>
+  <!-- Boca -->
+  <path d="M25 44 Q32 50 39 44" stroke="#880e4f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Mejillas -->
+  <ellipse cx="16" cy="38" rx="5" ry="3" fill="#f48fb1" opacity="0.6"/>
+  <ellipse cx="48" cy="38" rx="5" ry="3" fill="#f48fb1" opacity="0.6"/>
+  <!-- Punta con piruleta -->
+  <polygon points="32,14 28,6 32,2 36,6" fill="#c2185b"/>
+  <circle cx="32" cy="4" r="3" fill="#ff80ab"/>
+  <!-- Corazones decorativos -->
+  <path d="M11 26 Q11 22 14 22 Q17 22 17 26 Q17 29 11 33 Q5 29 5 26 Q5 22 8 22 Q11 22 11 26Z" fill="#ff4081" opacity="0.7"/>
+  <path d="M53 26 Q53 22 56 22 Q59 22 59 26 Q59 29 53 33 Q47 29 47 26 Q47 22 50 22 Q53 22 53 26Z" fill="#ff4081" opacity="0.7"/>
+</svg>

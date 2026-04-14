@@ -1,30 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Cuerpo morado astral -->
-  <ellipse cx="32" cy="36" rx="22" ry="22" fill="#6A1B9A"/>
-  <ellipse cx="32" cy="34" rx="20" ry="20" fill="#8E24AA"/>
-  <!-- Destellos -->
-  <ellipse cx="21" cy="27" rx="5" ry="4" fill="#BA68C8" opacity="0.5"/>
-  <ellipse cx="44" cy="37" rx="4" ry="3" fill="#CE93D8" opacity="0.4"/>
-  <!-- Ojos grandes kawaii (tipo galaxia) -->
+  <!-- Cuerpo slime galáctico -->
+  <ellipse cx="32" cy="38" rx="24" ry="20" fill="#4527a0"/>
+  <ellipse cx="32" cy="34" rx="22" ry="22" fill="#512da8"/>
+  <!-- Manchas nebulosa -->
+  <ellipse cx="22" cy="30" rx="5" ry="4" fill="#7c4dff" opacity="0.5"/>
+  <ellipse cx="42" cy="38" rx="4" ry="3" fill="#7c4dff" opacity="0.4"/>
+  <!-- Estrellas en el cuerpo -->
+  <circle cx="18" cy="36" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="46" cy="30" r="1.5" fill="white" opacity="0.8"/>
+  <circle cx="34" cy="44" r="1" fill="white" opacity="0.7"/>
+  <!-- Ojos kawaii -->
   <ellipse cx="23" cy="30" rx="9" ry="10" fill="white"/>
   <ellipse cx="41" cy="30" rx="9" ry="10" fill="white"/>
-  <ellipse cx="25" cy="30" rx="6" ry="7" fill="#1a0033"/>
-  <ellipse cx="43" cy="30" rx="6" ry="7" fill="#1a0033"/>
-  <!-- Estrellitas en los ojos -->
+  <ellipse cx="25" cy="30" rx="6" ry="7" fill="#1a1a2e"/>
+  <ellipse cx="43" cy="30" rx="6" ry="7" fill="#1a1a2e"/>
   <circle cx="27" cy="27" r="2.5" fill="white"/>
   <circle cx="45" cy="27" r="2.5" fill="white"/>
-  <circle cx="23" cy="32" r="1" fill="#CE93D8"/>
-  <circle cx="41" cy="32" r="1" fill="#CE93D8"/>
-  <!-- Boca pequeña kawaii -->
-  <path d="M26 42 Q32 47 38 42" stroke="#4A148C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <!-- Cuernos de luna -->
-  <path d="M18 16 Q14 8 22 10 Q16 14 20 20 Z" fill="#AB47BC"/>
-  <path d="M46 16 Q50 8 42 10 Q48 14 44 20 Z" fill="#AB47BC"/>
-  <!-- Estrellas decorativas -->
-  <circle cx="12" cy="24" r="2" fill="#CE93D8" opacity="0.8"/>
-  <circle cx="52" cy="28" r="1.5" fill="#CE93D8" opacity="0.8"/>
-  <circle cx="32" cy="8" r="1.5" fill="#E1BEE7" opacity="0.9"/>
+  <!-- Boca feliz -->
+  <path d="M24 42 Q32 49 40 42" stroke="#4527a0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
   <!-- Mejillas -->
-  <ellipse cx="15" cy="37" rx="5" ry="3.5" fill="#CE93D8" opacity="0.6"/>
-  <ellipse cx="49" cy="37" rx="5" ry="3.5" fill="#CE93D8" opacity="0.6"/>
+  <ellipse cx="16" cy="37" rx="5" ry="3.5" fill="#b39ddb" opacity="0.6"/>
+  <ellipse cx="48" cy="37" rx="5" ry="3.5" fill="#b39ddb" opacity="0.6"/>
+  <!-- Antenas cósmicas -->
+  <circle cx="22" cy="10" r="4" fill="#7c4dff"/>
+  <line x1="22" y1="14" x2="24" y2="22" stroke="#512da8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="42" cy="10" r="4" fill="#e040fb"/>
+  <line x1="42" y1="14" x2="40" y2="22" stroke="#512da8" stroke-width="3" stroke-linecap="round"/>
 </svg>

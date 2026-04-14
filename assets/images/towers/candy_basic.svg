@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Base de caramelo -->
+  <rect x="16" y="50" width="32" height="12" rx="3" fill="#ad1457"/>
+  <rect x="20" y="44" width="24" height="10" rx="2" fill="#c2185b"/>
+  <!-- Torre de piruleta -->
+  <rect x="24" y="18" width="16" height="30" rx="4" fill="#e91e63"/>
+  <rect x="26" y="20" width="12" height="26" rx="3" fill="#f06292"/>
+  <!-- Rayas de caramelo -->
+  <line x1="26" y1="20" x2="26" y2="46" stroke="#f8bbd0" stroke-width="3" opacity="0.6"/>
+  <line x1="31" y1="20" x2="31" y2="46" stroke="white" stroke-width="2" opacity="0.4"/>
+  <!-- Piruleta en cima -->
+  <circle cx="32" cy="12" r="10" fill="#ff4081"/>
+  <circle cx="32" cy="12" r="7" fill="#ff80ab"/>
+  <circle cx="32" cy="12" r="4" fill="#ff4081"/>
+  <!-- Espiral piruleta -->
+  <path d="M32 5 Q38 8 36 14 Q34 20 28 18" fill="none" stroke="white" stroke-width="1.5" opacity="0.7"/>
+  <!-- Cañón de caramelo -->
+  <rect x="38" y="27" width="14" height="7" rx="3" fill="#880e4f"/>
+  <circle cx="52" cy="30" r="4" fill="#ff4081"/>
+  <circle cx="52" cy="30" r="2" fill="#f8bbd0"/>
+  <!-- Ventanas -->
+  <rect x="27" y="30" width="4" height="5" rx="1" fill="#f8bbd0" opacity="0.9"/>
+  <rect x="33" y="30" width="4" height="5" rx="1" fill="#f8bbd0" opacity="0.9"/>
+  <ellipse cx="32" cy="60" rx="14" ry="3" fill="#f48fb1" opacity="0.5"/>
+</svg>
