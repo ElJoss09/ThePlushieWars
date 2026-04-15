@@ -2,11 +2,11 @@
  * Game - Lógica central del juego
  *
  * Estructuras de datos:
- *  - CircularQueue (enemyQueue): actualiza HP de cada Cozy por quantum de tiempo
- *  - Queue (waveQueue): orden FIFO de las oleadas
- *  - Stack (towerStack): historial de colocación → undo/redo
- *  - Stack (redoStack): torres deshechas → redo
- *  - Array (waveList): lista secuencial de oleadas precargadas
+ * - CircularQueue (enemyQueue): actualiza HP de cada Cozy por quantum de tiempo
+ * - Queue (waveQueue): orden FIFO de las oleadas
+ * - Stack (towerStack): historial de colocación → undo/redo
+ * - Stack (redoStack): torres deshechas → redo
+ * - Array (waveList): lista secuencial de oleadas precargadas
  */
 import { CircularQueue } from "./structures/CircularQueue.js";
 import { Queue } from "./structures/Queue.js";
@@ -24,7 +24,7 @@ export class Game {
     this.enemyTheme = enemyTheme;
     this.maxTowers = maxTowers; // límite de torres activas
     this.playerHealth = 100;
-    this.castleHealth = 100; // HP del castillo (se reduce cuando pasan enemigos)
+    this.castleHealth = 100; // HP del castillo
     this.score = 0;
     this.currentWave = 0;
     this.waveActive = false;
@@ -53,16 +53,45 @@ export class Game {
   }
 
   // ── Torres: pila undo/redo ────────────────────────────────
+
+  /**
+   * Limpia las torres sin munición respetando el principio LIFO.
+   * Utiliza una pila auxiliar para procesar los elementos correctamente.
+   */
+  cleanDepletedTowers() {
+    const tempStack = new Stack();
+    const removed = [];
+
+    // 1. Vaciamos la pila original en una temporal (LIFO)
+    while (!this.towerStack.isEmpty()) {
+      const tower = this.towerStack.pop();
+      // 2. Solo conservamos en la pila las que aún tienen munición
+      if (!tower.depleted) {
+        tempStack.push(tower);
+      } else {
+        removed.push(tower);
+      }
+    }
+
+    // 3. Regresamos las torres a la pila original para restaurar el orden
+    while (!tempStack.isEmpty()) {
+      this.towerStack.push(tempStack.pop());
+    }
+
+    return removed;
+  }
+
   placeTower(tower) {
-    // Verificar límite de torres activas
     if (this.towerStack.size() >= this.maxTowers) return false;
     this.towerStack.push(tower);
+    // Limpiar redoStack al realizar una nueva acción
     while (!this.redoStack.isEmpty()) this.redoStack.pop();
     this.towersPlaced++;
     return true;
   }
 
   undo() {
+    if (this.towerStack.isEmpty()) return null;
     const t = this.towerStack.pop();
     if (t) {
       this.redoStack.push(t);
@@ -92,14 +121,17 @@ export class Game {
 
     const killed = [],
       escaped = [],
-      hits = [],
-      depletedTowers = [];
+      hits = [];
+
+    // Obtenemos solo enemigos vivos y ya spawneados para el ataque
     const liveEnemies = this.enemyQueue.items.filter(
       (c) => c._spawnDelay <= 0 && c.alive,
     );
 
     // Fase 1: torres disparan
     this.towers.forEach((tower) => {
+      if (tower.depleted) return;
+
       const result = tower.attack(liveEnemies);
       if (result) {
         result.forEach(({ enemy, damage }) =>
@@ -115,43 +147,43 @@ export class Game {
           }),
         );
       }
-      // Torre agotada → registrar para eliminarla del DOM
-      if (tower.depleted) depletedTowers.push(tower);
     });
 
-    // Eliminar torres agotadas de la pila
-    if (depletedTowers.length > 0) {
-      const remaining = this.towerStack.items.filter((t) => !t.depleted);
-      this.towerStack.items = remaining;
-    }
+    // Fase de Limpieza de Pilas (Integración de la mejora sugerida)
+    const depletedTowers = this.cleanDepletedTowers();
 
-    // Fase 2: cola circular procesa cada Cozy
+    // Fase 2: cola circular procesa cada Cozy (Quantum de tiempo)
     this.enemyQueue.processRound((cozy) => {
       if (cozy._spawnDelay > 0) {
         cozy._spawnDelay--;
         return false;
       }
+
       cozy.tickSlow();
       const reachedEnd = cozy.advance(path);
+
       if (reachedEnd) {
         const dmg = cozy.isBoss ? 40 : 15;
         this.playerHealth = Math.max(0, this.playerHealth - dmg);
-        // También reduce la vida del castillo
         this.castleHealth = Math.max(0, this.castleHealth - dmg);
         escaped.push({ cozy, dmg });
         if (this.playerHealth <= 0) this.gameOver = true;
-        return true;
+        return true; // Se desencola de la CircularQueue
       }
+
       if (!cozy.alive) {
         this.score += cozy.isBoss ? 100 : 10;
         this.totalKilled++;
         killed.push(cozy);
-        return true;
+        return true; // Se desencola
       }
-      return false;
+
+      return false; // Sigue vivo, circula al final
     });
 
     if (this.enemyQueue.isEmpty()) this.waveActive = false;
+
+    // Retornamos los datos necesarios para main.js
     return { killed, escaped, hits, depletedTowers };
   }
 }

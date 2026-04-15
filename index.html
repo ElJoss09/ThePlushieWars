@@ -47,12 +47,11 @@
             ><span class="hud-value" id="health">100</span>
           </div>
         </div>
-        <!-- Castillo con barra de HP -->
         <div class="hud-pill castle-pill" id="castle-hud">
           <span class="hud-icon">🏯</span>
           <div class="hud-info">
-            <span class="hud-label">Castillo</span>
-            <span class="hud-value" id="castle-hp-value">100</span>
+            <span class="hud-label">Castillo</span
+            ><span class="hud-value" id="castle-hp-value">100</span>
           </div>
           <div class="castle-hp-bar">
             <div class="castle-hp-fill" id="castle-hp-fill"></div>
@@ -93,16 +92,21 @@
             ><span class="hud-value" id="tower-count">0/6</span>
           </div>
         </div>
+        <!-- Botones de pausa y tutorial -->
+        <button class="hud-icon-btn" onclick="togglePause()" title="Pausa">
+          ⏸️
+        </button>
+        <button class="hud-icon-btn" onclick="openTutorial()" title="Tutorial">
+          ❓
+        </button>
       </div>
 
       <div id="game-area">
         <div id="side-panel">
           <div class="panel-section" id="tower-panel">
             <h3 class="panel-title">🏰 Torres</h3>
-            <div id="tower-limit-badge"></div>
             <div id="tower-list"></div>
           </div>
-
           <div class="panel-section">
             <h3 class="panel-title">🔄 Historial</h3>
             <div class="undo-redo-btns">
@@ -110,20 +114,17 @@
               <button id="btn-redo" onclick="redo()">↪️ Rehacer</button>
             </div>
           </div>
-
           <div class="panel-section">
             <button id="btn-wave" onclick="startNextWave()">
               🌊 Enviar Oleada
             </button>
             <button id="btn-menu" onclick="goToMenu()">🏠 Menú</button>
           </div>
-
           <div class="panel-section">
             <h3 class="panel-title">📋 Registro</h3>
             <div id="event-log"></div>
           </div>
         </div>
-
         <div id="map-wrapper">
           <div id="map">
             <svg
@@ -155,6 +156,60 @@
         </p>
         <div id="overlay-stats"></div>
         <button onclick="goToMenu()">🏠 Volver al Menú</button>
+      </div>
+    </div>
+
+    <!-- PAUSA -->
+    <div id="pause-overlay" style="display: none">
+      <div class="overlay-card">
+        <div style="font-size: 3rem; margin-bottom: 12px">⏸️</div>
+        <h2>Juego en Pausa</h2>
+        <p style="color: #8892b0; margin: 12px 0">
+          Tus torres siguen en posición
+        </p>
+        <button onclick="togglePause()" style="margin-bottom: 8px">
+          ▶️ Continuar
+        </button>
+        <button onclick="goToMenu()">🏠 Menú</button>
+      </div>
+    </div>
+
+    <!-- TUTORIAL -->
+    <div id="tutorial-overlay" style="display: none">
+      <div class="overlay-card tutorial-card">
+        <div id="tut-icon" style="font-size: 2.5rem; margin-bottom: 8px">
+          🧸
+        </div>
+        <h2 id="tut-title">Bienvenido</h2>
+        <p
+          id="tut-text"
+          style="
+            color: #8892b0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 12px 0;
+          "
+        ></p>
+        <div
+          id="tut-dots"
+          style="
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin: 12px 0;
+          "
+        ></div>
+        <div
+          style="
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 8px;
+          "
+        >
+          <button id="tut-btn-prev" onclick="prevTutStep()">← Anterior</button>
+          <button id="tut-btn-next" onclick="nextTutStep()">Siguiente →</button>
+        </div>
       </div>
     </div>
 
